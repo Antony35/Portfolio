@@ -1,0 +1,40 @@
+---
+import { contact } from "../data/site";
+---
+
+<footer class="page">
+	<p>Antony Huart, développeur Symfony à Tours</p>
+	<ul>
+		<li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+		<li><a href={contact.github}>GitHub</a></li>
+		<li><a href={contact.linkedin}>LinkedIn</a></li>
+	</ul>
+</footer>
+
+<style>
+	footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 2rem;
+		margin-top: 5rem;
+		padding-block: 1.5rem;
+		border-top: 1px solid var(--color-line);
+		font-size: var(--size-small);
+	}
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.5rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+</style>

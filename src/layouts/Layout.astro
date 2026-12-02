@@ -1,7 +1,8 @@
 ---
 import { Font } from "astro:assets";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
 import ThemeInit from "../components/ThemeInit.astro";
-import ThemeToggle from "../components/ThemeToggle.astro";
 import "../styles/tokens.css";
 import "../styles/base.css";
 
@@ -28,9 +29,35 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<Font cssVariable="--font-text" preload={[{ weight: "400" }]} />
 	</head>
 	<body>
-		<header class="page"><ThemeToggle /></header>
-		<main id="contenu">
+		<a class="skip" href="#contenu">Aller au contenu</a>
+		<Header />
+		<main id="contenu" tabindex="-1">
 			<slot />
 		</main>
+		<Footer />
 	</body>
 </html>
+
+<style>
+	/* Off screen until the keyboard reaches it. */
+	.skip {
+		position: fixed;
+		top: 0.5rem;
+		left: 0.5rem;
+		z-index: 2;
+		padding: 0.75rem 1.25rem;
+		border-radius: 99px;
+		background: var(--color-orange);
+		color: var(--color-on-orange);
+		font-weight: 500;
+		translate: 0 -200%;
+	}
+
+	.skip:focus {
+		translate: none;
+	}
+
+	main:focus {
+		outline: none;
+	}
+</style>

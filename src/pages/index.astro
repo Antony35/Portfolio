@@ -1,5 +1,6 @@
 ---
 import Button from "../components/Button.astro";
+import { contact } from "../data/site";
 import Layout from "../layouts/Layout.astro";
 ---
 
@@ -17,7 +18,7 @@ import Layout from "../layouts/Layout.astro";
 			remplacer Excel, le papier et les messages par un outil fait pour elles.
 		</p>
 		<div class="actions">
-			<Button href="mailto:contact@antonyhuart.fr">Parler de votre projet</Button>
+			<Button href={`mailto:${contact.email}`}>Parler de votre projet</Button>
 		</div>
 	</section>
 </Layout>
