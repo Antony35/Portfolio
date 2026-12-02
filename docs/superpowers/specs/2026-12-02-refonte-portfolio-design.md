@@ -28,22 +28,22 @@ Blog, version anglaise, espace client, administration, vente de sites vitrines.
 - une animation qui bloque le défilement ou retarde la lecture ;
 - publier une adresse personnelle ou les coordonnées d'un tiers.
 
-## 2. Les approches étudiées
+## 2. Les choix retenus
 
-| Sujet | Retenu | Écarté |
-|---|---|---|
-| Framework | **Astro, pages générées au build, sans React.** Le contenu est le même pour tous : le SSR n'apporte rien. | Next.js en export (plus lourd) ; garder Vite + React avec un prérendu (bricolage) |
-| Base de code | **Repartir de zéro dans ce dépôt**, l'historique est conservé | Corriger l'existant |
-| Hébergement | **Cloudflare Workers, fichiers statiques** : gratuit, DNS déjà sur place | Vercel (offre gratuite non commerciale) ; GitHub Pages (pas de formulaire ni d'aperçu par PR) |
-| Style | **Circuit** : un fil électrique guide la lecture | « Calme » (trop courant) ; « Affiche » (repose sur la photo) |
-| Envoi du formulaire | **Cloudflare Email, vers une seule adresse vérifiée** | Resend (plan B : le service Cloudflare est en bêta) |
+| Sujet | Choix |
+|---|---|
+| Base de code | Repartir de zéro dans ce dépôt, en gardant l'historique |
+| Framework | Astro, pages générées au build, sans React ni SSR : le contenu est le même pour tous |
+| Hébergement | Cloudflare Workers, fichiers statiques : gratuit, et le DNS y est déjà |
+| Style | Circuit : un fil électrique guide la lecture |
+| Formulaire | Cloudflare Email, vers une seule adresse vérifiée. Le service est en bêta ; Resend est le plan B |
 
 ## 3. L'accueil
 
 Référence visuelle : [la maquette](../../maquette/index.html), à ouvrir dans un navigateur.
 
-![Aperçu en thème clair](../../maquette/apercu-clair.jpg)
-![Aperçu en thème sombre](../../maquette/apercu-sombre.jpg)
+![Aperçu en thème clair](../../maquette/apercu-clair.webp)
+![Aperçu en thème sombre](../../maquette/apercu-sombre.webp)
 
 Elle fixe la structure et le mouvement. Ses textes, ses tailles et son code sont provisoires.
 
@@ -62,8 +62,24 @@ Elle fixe la structure et le mouvement. Ses textes, ses tailles et son code sont
 
 ### L'interrupteur
 - Il change le thème : circuit fermé en clair, ouvert en sombre. Le bouton du menu fait la même chose.
-- Premier passage : le thème suit le système. Ensuite, le choix est mémorisé. Aucun flash au chargement.
-- Pas de phrase d'explication. Le levier bouge au survol ; une meilleure invitation, utile aussi au tactile, se cherchera pendant la construction.
+- Premier passage : le thème suit le système. Ensuite, le choix est mémorisé. En dehors de l'allumage voulu, aucun changement de thème visible au chargement.
+- Pas de phrase d'explication : l'allumage à l'ouverture (ci-dessous) montre à quoi il sert. Le levier bouge aussi au survol.
+
+### L'allumage à l'ouverture
+1. L'accueil s'ouvre dans le noir, circuit ouvert.
+2. Le levier descend, le courant passe, la lampe s'allume.
+3. La page passe en clair, en un seul fondu.
+
+Le tout dure environ 1,2 seconde. Le texte s'écrit pendant ce temps, sans attendre la fin, et les boutons sont utilisables dès le départ.
+
+Ce n'est pas un problème d'accessibilité tant que ces règles sont tenues :
+- **un seul passage du sombre au clair**, sans clignotement ni retour en arrière. Les règles WCAG visent les éclairs répétés et les animations de plus de 5 secondes ;
+- **jamais pour un visiteur dont le système est en sombre**, ou qui a déjà choisi ce thème : sa page reste sombre ;
+- **jamais si les animations sont désactivées** : la page s'ouvre directement en clair ;
+- **une seule fois par visite**, et seulement sur l'accueil ;
+- si le visiteur touche à l'interrupteur pendant l'animation, son choix l'emporte aussitôt.
+
+Sans JavaScript, la page s'affiche en clair. Si l'animation fait passer la performance sous le seuil du §8, elle est raccourcie ou retirée.
 
 ### Le fil
 - Il est gris devant le lecteur et s'allume jusqu'à sa position : orange en clair, gris clair en sombre.
@@ -75,9 +91,9 @@ Elle fixe la structure et le mouvement. Ses textes, ses tailles et son code sont
 - Sur grand écran, le texte s'arrête pendant que son visuel défile. Le défilement garde sa vitesse normale.
 - Trois visuels avancent avec le défilement :
   1. un ticket passe de « À faire » à « Livré » ;
-  2. **une feuille Excel, une note manuscrite et un message de téléphone** se rangent dans une seule application ;
+  2. **une feuille Excel, une note manuscrite et un message de téléphone** se rangent dans une seule application, montrée sur ordinateur et sur téléphone ;
   3. du PHP ancien devient du Symfony.
-- Le deuxième visuel change par rapport à la maquette : avec Excel seul, quelqu'un qui travaille sur papier ne se reconnaîtrait pas. Le texte nomme aussi les trois cas.
+- Le deuxième visuel change par rapport à la maquette : avec Excel seul, quelqu'un qui travaille sur papier ne se reconnaîtrait pas. Le texte nomme aussi les trois cas, et parle du travail sur le terrain, même sans réseau.
 - Un halo orange entoure chaque cadre, réglé séparément pour chaque thème.
 
 ### L'écriture rapide
@@ -104,16 +120,19 @@ Point à mieux calibrer que dans la maquette.
 |---|---|
 | `/` | Accueil |
 | `/services/renfort-symfony-agence/` | Mission courte, périmètre clair, 300 €/jour |
-| `/services/outil-metier-sur-mesure/` | Remplacer Excel, le papier ou les messages ; sur devis |
+| `/services/outil-metier-sur-mesure/` | Remplacer Excel, le papier ou les messages, sur ordinateur et sur téléphone Android ; sur devis |
 | `/services/maintenance-migration-symfony/` | Montées de version, corrections, PHP historique |
 | `/projets/` | Liste |
-| `/projets/gameguesser/`, `/projets/dimanche-batch/`, `/projets/cadence/`, `/projets/la-recette-du-rythme/` | Le besoin, ce que j'ai construit, un choix technique expliqué, les liens |
+| `/projets/gameguesser/`, `/projets/cadence/`, `/projets/dimanche-batch/`, `/projets/la-recette-du-rythme/` | Le besoin, ce que j'ai construit, un choix technique expliqué, les liens |
 | `/cv/` | Le CV en page web, avec téléchargement en PDF |
 | `/contact/` | Le même formulaire que l'accueil |
 | `/mentions-legales/`, `/confidentialite/` | Obligatoires |
 | `404` | Retour vers l'accueil et les services |
 
 - **Menu :** Services, Projets, CV, Contact. « Contact » reste visible en mobile ; les autres liens sont dans un menu dépliable.
+- **Symfony d'abord, le mobile en prolongement :** Symfony reste la compétence principale. Flutter apparaît dans l'offre « outil métier », avec Cadence comme preuve. Pas de quatrième offre « application mobile ». Le titre définitif de l'accueil, avec ou sans le mobile, est choisi dans la PR 4.
+- **Les technologies, sans mur de logos :** aucune liste sur l'accueil ; une ligne précise sur la page agences ; celles du projet, avec la raison d'un choix, sur chaque page projet ; la liste complète sur le CV.
+- **Projets évolutifs :** chaque projet est un fichier de contenu. Les refontes prévues de Cadence et de Dimanche Batch mettront leur page à jour sans toucher au code, et le lancement ne les attend pas.
 - **CV :** il dit « Ouvert à un CDI à partir de l'été 2027 », seule page à en parler. L'alternance y est indiquée telle quelle. Aucun référent nommé.
 - **PDF :** généré depuis la page `/cv/`, pour n'avoir qu'un texte à tenir à jour.
 - **Disponibilité :** « Missions à partir de janvier 2027, à distance. Joignable le vendredi après-midi, en soirée et le week-end. »
@@ -134,10 +153,18 @@ Point à mieux calibrer que dans la maquette.
 - Titres en Space Grotesk, textes en Inter. Les polices sont servies par le site, sans appel à Google.
 - CSS natif avec des variables, sans Tailwind : la page est très sur mesure et contient peu de composants répétés.
 
+### Les images
+- **Rangement :** dans le dépôt, sous `src/assets/`, dans un dossier par sujet (`projets/cadence/`, `portrait/`…). Pas dans `public/`, qu'Astro copie sans optimiser. Aucun service d'images externe.
+- **Originaux du dépôt :** en WebP, 1600 px de large au maximum, 200 Ko au maximum, sans métadonnées. La CI refuse une image qui dépasse.
+- **Images servies :** Astro crée au build des versions AVIF et WebP à plusieurs largeurs ; le navigateur choisit la plus adaptée. Objectif : 100 Ko au maximum par image affichée.
+- **Chargement :** différé pour tout ce qui est sous le premier écran, avec des dimensions fixées pour que rien ne saute.
+- **Dessins et icônes :** en SVG. Seule exception au WebP : l'image de partage, en JPEG ou PNG, mieux acceptée par les réseaux sociaux.
+
 ## 7. La technique
 
 ```text
 src/
+  assets/        images d'origine, optimisées au build
   content/       services, projets et CV, validés par un schéma
   components/    circuit, visuels, formulaire, en-tête, pied de page
   layouts/       squelette commun : SEO, thème
@@ -171,8 +198,9 @@ Rien n'est stocké. Sans JavaScript, l'adresse email reste utilisable. Depuis un
 | Contrôle | Ce qu'il vérifie |
 |---|---|
 | Biome, `astro check`, build | Style, types, contenu |
+| Script de contrôle des images | Format, largeur et poids des originaux |
 | Vitest | Calcul du tracé, validation du formulaire, échecs d'envoi |
-| Playwright (Chromium, Firefox, WebKit) | Navigation, liens internes, thème mémorisé, formulaire, largeurs du §4, absence d'animation si demandée |
+| Playwright (Chromium, Firefox, WebKit) | Navigation, liens internes, thème mémorisé, allumage et ses exceptions, formulaire, largeurs du §4, absence d'animation si demandée |
 | axe, dans Playwright | Accessibilité de chaque page, dans les deux thèmes |
 | Lighthouse CI (mobile) | Performance ≥ 95, accessibilité 100, bonnes pratiques ≥ 95, SEO 100 |
 | `pnpm audit` | Failles connues |
@@ -195,7 +223,7 @@ Chaque PR est relisible seule et laisse `main` dans un état sain.
 | 1 | **Socle** : Astro, pnpm, Biome, tests, CI, Renovate ; suppression de l'ancien code et de son déploiement | La CI est verte sur une page vide et le README est à jour |
 | 2 | **Déploiement** : Worker, aperçu par PR | Une PR donne une adresse à ouvrir |
 | 3 | **Base visuelle** : couleurs, polices, thème, en-tête, pied de page, 404 | Les deux thèmes passent axe |
-| 4 | **Accueil, le circuit** : interrupteur, fil, écriture | Le fil est juste à toutes les largeurs du §4 |
+| 4 | **Accueil, le circuit** : interrupteur, allumage, fil, écriture | Le fil est juste à toutes les largeurs du §4 |
 | 5 | **Services** : trois visuels, trois pages | Textes validés |
 | 6 | **Projets** : accueil, liste, quatre pages | Textes et captures validés |
 | 7 | **Parcours et CV** : page et PDF | Le PDF est propre à l'impression |
@@ -225,14 +253,15 @@ Pendant les travaux, l'ancien site reste en ligne tel quel : la branche `gh-page
 
 ## 11. Laissé à la construction
 
-Réglage fin du halo, de la vitesse et de la forme du curseur ; invitation à utiliser l'interrupteur ; textes définitifs ; dessin du menu mobile et des pages intérieures, dans l'esprit de l'accueil.
+Réglage fin du halo, de l'allumage, de la vitesse et de la forme du curseur ; textes définitifs ; dessin du menu mobile et des pages intérieures, dans l'esprit de l'accueil.
 
 ## Sources
 
-- [Offre Hobby de Vercel](https://vercel.com/docs/plans/hobby)
 - [Fichiers statiques Workers : facturation](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), [routage](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/), [en-têtes](https://developers.cloudflare.com/workers/static-assets/headers/)
 - [Domaines personnalisés](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) et [déploiement par GitHub Actions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)
 - [Envoi d'emails : tarifs](https://developers.cloudflare.com/email-service/platform/pricing/) et [restriction du destinataire](https://developers.cloudflare.com/email-service/configuration/send-bindings/)
 - [Clés de test Turnstile](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)
 - [Support d'Astro dans Biome](https://biomejs.dev/internals/language-support/)
 - [Mentions obligatoires d'un site d'entreprise](https://entreprendre.service-public.gouv.fr/vosdroits/F37351)
+- WCAG : [éclairs](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) et [animations automatiques](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
+- [Images dans Astro](https://docs.astro.build/en/guides/images/)
