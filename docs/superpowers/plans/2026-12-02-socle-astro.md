@@ -31,8 +31,8 @@
 
 **Fichiers :** supprimer `src/`, `public/`, `index.html`, `vite.config.ts`, `eslint.config.js`, `tsconfig.*.json`, les deux lockfiles et `.github/workflows/deploy.yml`. Créer `package.json`, `pnpm-lock.yaml`, `.nvmrc`, `astro.config.ts`, `tsconfig.json`, `biome.json`, `src/pages/index.astro`.
 
-- [ ] Page d'attente en français, avec un titre, un `h1` et `noindex`.
-- [ ] `pnpm lint`, `pnpm check` et `pnpm build` réussissent.
+- [x] Page d'attente en français, avec un titre, un `h1` et `noindex`.
+- [x] `pnpm lint`, `pnpm check` et `pnpm build` réussissent.
 
 ## Tâche 2 : le contrôle des images
 
@@ -40,19 +40,19 @@
 
 **Interfaces :** `checkImage(path: string, content: Buffer): Promise<string[]>` renvoie les problèmes trouvés, `checkDirectory(directory: string): Promise<string[]>` parcourt un dossier.
 
-- [ ] Tests d'abord : image valide, chaque limite dépassée, chaque exception, et les cinq cas ci-dessus. Ils échouent.
-- [ ] Écrire le script. Les tests passent, et `pnpm check:images` sort en erreur si un problème existe.
+- [x] Tests d'abord : image valide, chaque limite dépassée, chaque exception, et les cinq cas ci-dessus. Ils échouent.
+- [x] Écrire le script. Les tests passent, et `pnpm check:images` sort en erreur si un problème existe.
 
 ## Tâche 3 : les tests navigateur
 
 **Fichiers :** `playwright.config.ts`, `tests/e2e/home.spec.ts`
 
-- [ ] Sur le site construit, avec Chromium, Firefox et WebKit : langue, titre, un seul `h1`, aucun problème axe, aucun défilement horizontal aux huit largeurs.
+- [x] Sur le site construit, avec Chromium, Firefox et WebKit : langue, titre, un seul `h1`, aucun problème axe, aucun défilement horizontal aux huit largeurs.
 
 ## Tâche 4 : la CI, Renovate et le README
 
 **Fichiers :** `.github/workflows/ci.yml`, `renovate.json`, `README.md`
 
-- [ ] Jobs `security`, `quality` et `browsers` sur PR et `main` ; l'audit seul le vendredi à 11:00 UTC.
-- [ ] Renovate le vendredi après-midi, PR groupées, TypeScript bloqué sous la version 7.
+- [x] Jobs `security`, `quality` et `browsers` sur PR et `main` ; l'audit seul le vendredi à 11:00 UTC.
+- [x] Renovate le vendredi après-midi, PR groupées, TypeScript bloqué sous la version 7.
 - [ ] La CI est verte sur la PR.
