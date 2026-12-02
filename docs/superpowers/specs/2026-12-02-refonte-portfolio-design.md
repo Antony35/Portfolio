@@ -155,7 +155,7 @@ Point à mieux calibrer que dans la maquette.
 
 ### Les images
 - **Rangement :** dans le dépôt, sous `src/assets/`, dans un dossier par sujet (`projets/cadence/`, `portrait/`…). Pas dans `public/`, qu'Astro copie sans optimiser. Aucun service d'images externe.
-- **Originaux du dépôt :** en WebP, 1600 px de large au maximum, 200 Ko au maximum, sans métadonnées. La CI refuse une image qui dépasse.
+- **Originaux du dépôt :** en WebP, 1600 px de large au maximum, 200 Ko au maximum, sans métadonnées. C'est une consigne, avec la commande dans le README, et non un contrôle automatique : les images sont peu nombreuses et choisies à la main.
 - **Images servies :** Astro crée au build des versions AVIF et WebP à plusieurs largeurs ; le navigateur choisit la plus adaptée. Objectif : 100 Ko au maximum par image affichée.
 - **Chargement :** différé pour tout ce qui est sous le premier écran, avec des dimensions fixées pour que rien ne saute.
 - **Dessins et icônes :** en SVG. Seule exception au WebP : l'image de partage, en JPEG ou PNG, mieux acceptée par les réseaux sociaux.
@@ -198,11 +198,10 @@ Rien n'est stocké. Sans JavaScript, l'adresse email reste utilisable. Depuis un
 | Contrôle | Ce qu'il vérifie |
 |---|---|
 | Biome, `astro check`, build | Style, types, contenu |
-| Script de contrôle des images | Format, largeur et poids des originaux |
-| Vitest | Calcul du tracé, validation du formulaire, échecs d'envoi |
+| Vitest, à partir de la PR 4 | Calcul du tracé, validation du formulaire, échecs d'envoi |
 | Playwright (Chromium, Firefox, WebKit) | Navigation, liens internes, thème mémorisé, allumage et ses exceptions, formulaire, largeurs du §4, absence d'animation si demandée |
 | axe, dans Playwright | Accessibilité de chaque page, dans les deux thèmes |
-| Lighthouse CI (mobile) | Performance ≥ 95, accessibilité 100, bonnes pratiques ≥ 95, SEO 100 |
+| Lighthouse CI (mobile) | Poids des images servies, performance ≥ 95, accessibilité 100, bonnes pratiques ≥ 95, SEO 100 |
 | `pnpm audit` | Failles connues |
 
 Budget de l'accueil : moins de 15 Ko de JavaScript compressé, hors Turnstile.

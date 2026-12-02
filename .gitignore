@@ -1,24 +1,22 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
+# Dependencies
 node_modules
-dist
-dist-ssr
-*.local
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
+# Build
+dist
+.astro
+
+# Tests
+test-results
+playwright-report
+
+# Secrets
+.env*
+!.env.example
+.dev.vars*
+
+# Logs, editors and system files
+*.log
+*.local
 .idea
+.vscode
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?

@@ -1,0 +1,37 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended", ":timezone(Europe/Paris)"],
+	"schedule": ["* 12-23 * * 5"],
+	"lockFileMaintenance": {
+		"enabled": true
+	},
+	"packageRules": [
+		{
+			"description": "One PR for Astro and its official packages: they are released together.",
+			"matchPackageNames": ["astro", "@astrojs/*"],
+			"groupName": "Astro"
+		},
+		{
+			"description": "One PR for the minor updates of the development tools.",
+			"matchDepTypes": ["devDependencies"],
+			"matchPackageNames": ["!@astrojs/*"],
+			"matchUpdateTypes": ["minor", "patch"],
+			"groupName": "development tools"
+		},
+		{
+			"description": "One PR for all GitHub Actions.",
+			"matchManagers": ["github-actions"],
+			"groupName": "GitHub Actions"
+		},
+		{
+			"description": "@astrojs/check does not accept TypeScript 7 yet: remove this rule when it does.",
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "<7"
+		},
+		{
+			"description": "The Node types follow the Node version of .nvmrc.",
+			"matchPackageNames": ["@types/node"],
+			"allowedVersions": "<25"
+		}
+	]
+}

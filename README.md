@@ -1,18 +1,42 @@
-# Mon Portfolio
+# Portfolio d'Antony Huart
 
-Ce projet est un portfolio personnel développé avec **React** et **TypeScript**. Il présente mes projets.
+[![CI](https://github.com/Antony35/Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Antony35/Portfolio/actions/workflows/ci.yml)
 
-## 🛠️ Technologies utilisées
+Le futur site `antonyhuart.fr`, en pages statiques générées avec [Astro](https://astro.build).
 
-- [Vite](https://vitejs.dev/)
-- [React](https://reactjs.org/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [EmblaCarousel](https://www.embla-carousel.com/)
+La refonte est en cours. Le [document de design](docs/superpowers/specs/2026-12-02-refonte-portfolio-design.md) dit ce qu'on construit, pourquoi, et dans quel ordre. L'ancien site reste en ligne depuis la branche `gh-pages` jusqu'à la mise en ligne du nouveau.
 
-## 🚀 Installation
+## Démarrer
+
+Il faut Node 24 (`.nvmrc`) et pnpm, dont la version est fixée dans `package.json`.
 
 ```bash
-git clone https://github.com/Antony35/Portfolio.git
-cd mon-portfolio
-npm install
-npm run dev
+pnpm install
+pnpm dev        # http://localhost:4321
+```
+
+## Vérifier
+
+```bash
+pnpm lint           # style et erreurs courantes (Biome) ; pnpm lint:fix pour corriger
+pnpm check          # types
+pnpm build          # site dans dist/
+pnpm test:e2e       # tests navigateur sur le site construit (Playwright)
+pnpm verify         # tout, dans cet ordre
+```
+
+Avant les premiers tests navigateur : `pnpm exec playwright install --with-deps`.
+
+La CI lance les mêmes contrôles sur chaque PR et sur `main`, plus un audit des dépendances chaque vendredi.
+
+## Ajouter une image
+
+Les images vont dans `src/assets/`, un dossier par sujet. Astro en tire les versions servies aux visiteurs. Viser un original en WebP, de 1600 px de large et 200 Ko au maximum, et **toujours retirer les métadonnées avant de commiter** : le dépôt est public et une photo de téléphone peut contenir sa position GPS. Cette commande fait tout :
+
+```bash
+vipsthumbnail photo.jpg --size "1600x>" --output-profile srgb -o "photo.webp[Q=80,keep=none]"
+```
+
+Si le fichier dépasse encore 200 Ko, réduire la largeur ou la qualité (`--size "1000x>"`, `Q=75`).
+
+Les dessins et icônes sont en SVG. L'image de partage des réseaux sociaux reste en JPEG ou PNG.
