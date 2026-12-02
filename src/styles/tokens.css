@@ -18,6 +18,13 @@
 	--color-orange: light-dark(#f69b5f, #ffa265);
 	--color-on-orange: #1f2028;
 
+	/*
+	 * Space Grotesk and Inter. Astro generates the --astro-font-* variables from
+	 * astro.config.ts at build time, so editors cannot find their definition.
+	 */
+	--font-title: var(--astro-font-title);
+	--font-text: var(--astro-font-text);
+
 	--size-small: 0.9375rem;
 	--size-text: 1.0625rem;
 	--size-lead: 1.1875rem;

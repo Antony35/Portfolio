@@ -28,8 +28,8 @@ const canonical = Astro.url.pathname.startsWith("/404")
 		<ThemeInit />
 		{canonical && <link rel="canonical" href={canonical} />}
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-		<Font cssVariable="--font-title" preload />
-		<Font cssVariable="--font-text" preload={[{ weight: "400" }]} />
+		<Font cssVariable="--astro-font-title" preload />
+		<Font cssVariable="--astro-font-text" preload={[{ weight: "400" }]} />
 	</head>
 	<body>
 		<a class="skip" href="#contenu">Aller au contenu</a>
