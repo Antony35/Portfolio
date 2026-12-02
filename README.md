@@ -12,7 +12,8 @@ Il faut Node 24 (`.nvmrc`) et pnpm, dont la version est fixée dans `package.jso
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:4321
+pnpm dev          # http://localhost:4321
+pnpm dev --host   # aussi sur le téléphone, connecté au même Wi-Fi
 ```
 
 ## Vérifier
@@ -33,8 +34,7 @@ La CI lance les mêmes contrôles sur chaque PR et sur `main`, plus un audit des
 
 Rien à lancer à la main : la CI s'en charge, avec [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/).
 
-- **Chaque PR** reçoit sa propre adresse, accessible par « View deployment » dans la PR. Elle est publique, mais exclue des moteurs de recherche.
-- **Chaque merge sur `main`** met le site en ligne, une fois tous les contrôles verts.
+Chaque merge sur `main` met le site en ligne, une fois tous les contrôles verts. Une PR se relit en local.
 
 La configuration est dans `wrangler.jsonc`, les en-têtes HTTP dans `public/_headers`. Le dépôt a besoin de deux secrets : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`.
 

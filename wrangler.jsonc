@@ -8,8 +8,6 @@
 	},
 	// Served on workers.dev until the launch, then on antonyhuart.fr.
 	"workers_dev": true,
-	// One isolated copy of the site per pull request (wrangler preview).
-	"preview_urls": true,
-	"previews": {},
+	"preview_urls": false,
 	"send_metrics": false
 }
