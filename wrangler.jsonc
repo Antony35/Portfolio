@@ -8,6 +8,7 @@
 	},
 	// Served on workers.dev until the launch, then on antonyhuart.fr.
 	"workers_dev": true,
-	"preview_urls": false,
+	// Lets pull request previews have an address. Only `wrangler deploy` applies it.
+	"preview_urls": true,
 	"send_metrics": false
 }
