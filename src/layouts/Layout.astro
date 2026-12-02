@@ -1,8 +1,8 @@
 ---
 import { Font } from "astro:assets";
+import FirstPaint from "../components/FirstPaint.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import ThemeInit from "../components/ThemeInit.astro";
 import "../styles/tokens.css";
 import "../styles/base.css";
 
@@ -25,7 +25,7 @@ const canonical = Astro.url.pathname.startsWith("/404")
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<ThemeInit />
+		<FirstPaint />
 		{canonical && <link rel="canonical" href={canonical} />}
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<Font cssVariable="--astro-font-title" preload />
@@ -38,6 +38,9 @@ const canonical = Astro.url.pathname.startsWith("/404")
 			<slot />
 		</main>
 		<Footer />
+		<script>
+			import "../scripts/typing";
+		</script>
 	</body>
 </html>
 

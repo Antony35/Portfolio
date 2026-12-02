@@ -1,0 +1,121 @@
+---
+// The switch is open in the dark and closed in the light: it is the theme button.
+---
+
+<div class="circuit">
+	<svg viewBox="0 0 480 400" aria-hidden="true">
+		<circle class="glow" cx="350" cy="130" r="120"></circle>
+		<path class="wire" d="M20 400V250H150"></path>
+		<path class="wire after" d="M240 250H350V180M350 80V20H470"></path>
+		<path class="lever" d="M150 250H240"></path>
+		<circle class="contact" cx="150" cy="250" r="9"></circle>
+		<circle class="contact" cx="240" cy="250" r="9"></circle>
+		<circle class="lamp" cx="350" cy="130" r="50"></circle>
+		<path class="lamp-cross" d="M315 95l70 70M385 95l-70 70"></path>
+	</svg>
+	<button
+		type="button"
+		data-theme-toggle
+		aria-pressed="false"
+		aria-label="Couper le courant : page en sombre"></button>
+</div>
+
+<script>
+	import "../scripts/lighting";
+</script>
+
+<style>
+	.circuit {
+		position: relative;
+	}
+
+	/* Covers the drawing, so that a click anywhere on it moves the switch. */
+	button {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	/* Without JavaScript only the drawing is left. */
+	:global(html:not([data-theme])) button {
+		display: none;
+	}
+
+	svg {
+		width: 100%;
+		overflow: visible;
+	}
+
+	.wire,
+	.lever,
+	.lamp,
+	.lamp-cross {
+		fill: none;
+		stroke: var(--color-title);
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition:
+			stroke var(--duration-theme),
+			fill var(--duration-theme);
+	}
+
+	.wire {
+		stroke: var(--color-wire-live);
+	}
+
+	.lever {
+		stroke-width: 6;
+		transform-origin: 150px 250px;
+		transition:
+			rotate 0.3s cubic-bezier(0.5, 0, 0.9, 0.6),
+			stroke var(--duration-theme);
+	}
+
+	.contact {
+		fill: var(--color-title);
+		transition: fill var(--duration-theme);
+	}
+
+	.lamp {
+		fill: var(--color-orange);
+	}
+
+	.glow {
+		fill: var(--color-orange);
+		opacity: 0.22;
+		transition: opacity var(--duration-theme);
+	}
+
+	:global([data-theme="dark"]) .after {
+		stroke: var(--color-wire-off);
+	}
+
+	:global([data-theme="dark"]) .lamp {
+		fill: var(--color-background);
+	}
+
+	:global([data-theme="dark"]) .glow {
+		opacity: 0;
+	}
+
+	:global([data-theme="dark"]:not([data-lighting="closing"])) .lever {
+		rotate: -32deg;
+	}
+
+	/* A nudge of the lever says it can be moved. */
+	@media (hover: hover) {
+		.circuit:hover .lever {
+			rotate: -7deg;
+		}
+
+		:global([data-theme="dark"]:not([data-lighting])) .circuit:hover .lever {
+			rotate: -25deg;
+		}
+	}
+</style>

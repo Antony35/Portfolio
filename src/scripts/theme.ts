@@ -1,22 +1,38 @@
 /*
- * The inline script of ThemeInit.astro sets data-theme before the first paint.
+ * The inline script of FirstPaint.astro sets data-theme before the first paint.
  * This module handles what comes after: the buttons and the system changes.
  */
 export type Theme = "light" | "dark";
 
 const KEY = "theme";
+const root = document.documentElement;
 const system = matchMedia("(prefers-color-scheme: dark)");
+const buttons = document.querySelectorAll("[data-theme-toggle]");
 
 export function currentTheme(): Theme {
-	return document.documentElement.dataset["theme"] === "dark"
-		? "dark"
-		: "light";
+	return root.dataset["theme"] === "dark" ? "dark" : "light";
 }
 
-function show(theme: Theme) {
-	document.documentElement.dataset["theme"] = theme;
-	for (const button of document.querySelectorAll("[data-theme-toggle]")) {
-		button.setAttribute("aria-pressed", String(theme === "dark"));
+/** Shows a theme without remembering it. Ends the opening if it is playing. */
+export function showTheme(theme: Theme) {
+	delete root.dataset["lighting"];
+	root.dataset["theme"] = theme;
+	updateButtons();
+}
+
+/** Applies the visitor's choice and remembers it, when the browser allows it. */
+function chooseTheme(theme: Theme) {
+	showTheme(theme);
+	try {
+		localStorage.setItem(KEY, theme);
+	} catch {
+		// Storage is blocked: the choice only lasts for this page.
+	}
+}
+
+function updateButtons() {
+	for (const button of buttons) {
+		button.setAttribute("aria-pressed", String(currentTheme() === "dark"));
 	}
 }
 
@@ -28,24 +44,14 @@ function hasChosen(): boolean {
 	}
 }
 
-/** Applies the visitor's choice and remembers it, when the browser allows it. */
-export function chooseTheme(theme: Theme) {
-	show(theme);
-	try {
-		localStorage.setItem(KEY, theme);
-	} catch {
-		// Storage is blocked: the choice only lasts for this page.
-	}
-}
+updateButtons();
 
-show(currentTheme());
-
-for (const button of document.querySelectorAll("[data-theme-toggle]")) {
+for (const button of buttons) {
 	button.addEventListener("click", () => {
 		chooseTheme(currentTheme() === "dark" ? "light" : "dark");
 	});
 }
 
 system.addEventListener("change", () => {
-	if (!hasChosen()) show(system.matches ? "dark" : "light");
+	if (!hasChosen()) showTheme(system.matches ? "dark" : "light");
 });

@@ -98,7 +98,7 @@ Sans JavaScript, la page s'affiche en clair. Si l'animation fait passer la perfo
 
 ### L'écriture rapide
 - Titres et textes s'écrivent une seule fois, à leur arrivée à l'écran.
-- Vitesse de départ : **48 caractères par seconde** pour les titres et **200** pour les textes, soit environ 20 % de moins que la maquette (60 et 260).
+- Vitesse : **100 caractères par seconde** pour les titres et **150** pour les textes. Un texte commence quand son titre est écrit.
 - Le texte complet est toujours dans la page. Seule sa couleur est masquée (CSS Custom Highlight). Si le navigateur ne sait pas le faire, le texte s'affiche directement.
 
 ### Sans animation

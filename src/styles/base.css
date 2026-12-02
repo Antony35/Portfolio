@@ -90,6 +90,20 @@ svg {
 	margin-inline: auto;
 }
 
+/* Texts being typed (typing.ts): first hidden whole, then only their end. */
+[data-typing] [data-type] {
+	-webkit-text-fill-color: transparent;
+}
+
+::highlight(to-type) {
+	color: transparent;
+}
+
+::highlight(caret) {
+	background-color: var(--color-orange);
+	color: transparent;
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	html {
 		scroll-behavior: smooth;

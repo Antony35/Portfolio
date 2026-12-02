@@ -18,6 +18,10 @@
 	--color-orange: light-dark(#f69b5f, #ffa265);
 	--color-on-orange: #1f2028;
 
+	/* The circuit: orange once lit, grey where the current does not go. */
+	--color-wire-live: light-dark(var(--color-orange), #a9acb8);
+	--color-wire-off: light-dark(#bcc3cf, #4b5362);
+
 	/*
 	 * Space Grotesk and Inter. Astro generates the --astro-font-* variables from
 	 * astro.config.ts at build time, so editors cannot find their definition.

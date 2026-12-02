@@ -1,7 +1,10 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 const LIGHT = "rgb(235, 238, 242)";
 const DARK = "rgb(12, 15, 19)";
+
+const themeButton = (page: Page) =>
+	page.getByRole("button", { name: "Thème sombre" });
 
 test.describe("with a light system", () => {
 	test.use({ colorScheme: "light" });
@@ -13,14 +16,12 @@ test.describe("with a light system", () => {
 		const body = page.locator("body");
 		await expect(body).toHaveCSS("background-color", LIGHT);
 
-		await page.getByRole("button", { name: "Thème sombre" }).click();
+		await themeButton(page).click();
 		await expect(body).toHaveCSS("background-color", DARK);
 
 		await page.reload();
 		await expect(body).toHaveCSS("background-color", DARK);
-		await expect(
-			page.getByRole("button", { name: "Thème sombre" }),
-		).toHaveAttribute("aria-pressed", "true");
+		await expect(themeButton(page)).toHaveAttribute("aria-pressed", "true");
 	});
 
 	test("follows the system while nothing is chosen", async ({ page }) => {
@@ -40,7 +41,7 @@ test.describe("with a dark system", () => {
 		const body = page.locator("body");
 		await expect(body).toHaveCSS("background-color", DARK);
 
-		await page.getByRole("button", { name: "Thème sombre" }).press("Enter");
+		await themeButton(page).press("Enter");
 		await page.reload();
 		await expect(body).toHaveCSS("background-color", LIGHT);
 	});
@@ -54,7 +55,7 @@ test.describe("with a dark system", () => {
 			});
 		});
 		await page.goto("/");
-		await page.getByRole("button", { name: "Thème sombre" }).click();
+		await themeButton(page).click();
 		await expect(page.locator("body")).toHaveCSS("background-color", LIGHT);
 	});
 });
@@ -65,8 +66,6 @@ test.describe("without JavaScript", () => {
 	test("is light and hides the theme button", async ({ page }) => {
 		await page.goto("/");
 		await expect(page.locator("body")).toHaveCSS("background-color", LIGHT);
-		await expect(
-			page.getByRole("button", { name: "Thème sombre" }),
-		).toHaveCount(0);
+		await expect(themeButton(page)).toHaveCount(0);
 	});
 });

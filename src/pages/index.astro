@@ -1,5 +1,6 @@
 ---
 import Button from "../components/Button.astro";
+import Circuit from "../components/Circuit.astro";
 import { contact } from "../data/site";
 import Layout from "../layouts/Layout.astro";
 ---
@@ -9,29 +10,40 @@ import Layout from "../layouts/Layout.astro";
 	description="Développeur Symfony à Tours, je construis des outils métier sur mesure, sur le web et sur mobile, et je renforce les équipes des agences."
 >
 	<section class="hero page">
-		<h1>
-			Développeur Symfony à Tours. Je construis des outils métier, sur le web et
-			sur mobile.
-		</h1>
-		<p class="lead">
-			J’aide les agences à livrer leurs projets Symfony, et les entreprises à
-			remplacer Excel, le papier et les messages par un outil fait pour elles.
-		</p>
-		<div class="actions">
-			<Button href={`mailto:${contact.email}`}>Parler de votre projet</Button>
+		<div class="pitch">
+			<h1 data-type="title">
+				Développeur Symfony à Tours. Je construis des outils métier, sur le web
+				et sur mobile.
+			</h1>
+			<p class="lead" data-type="text">
+				J’aide les agences à livrer leurs projets Symfony, et les entreprises à
+				remplacer Excel, le papier et les messages par un outil fait pour elles.
+			</p>
+			<div class="actions">
+				<Button href={`mailto:${contact.email}`}>Parler de votre projet</Button>
+			</div>
 		</div>
+		<div class="drawing"><Circuit /></div>
 	</section>
 </Layout>
 
 <style>
 	.hero {
 		display: grid;
-		gap: 1.75rem;
-		padding-block: clamp(3rem, 10vh, 7rem);
+		grid-template-columns: 1.15fr 1fr;
+		align-items: center;
+		gap: 2rem;
+		padding-block: clamp(1.5rem, 6vh, 5rem);
 	}
 
+	.pitch {
+		display: grid;
+		gap: 1.75rem;
+	}
+
+	/* Sized so that the whole pitch fits a 1280 x 720 screen. */
 	h1 {
-		max-width: 18ch;
+		font-size: clamp(2.4rem, 0.9rem + 3.5vw, 4.4rem);
 	}
 
 	.lead {
@@ -43,5 +55,16 @@ import Layout from "../layouts/Layout.astro";
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.75rem;
+	}
+
+	@media (width < 52rem) {
+		.hero {
+			grid-template-columns: 1fr;
+		}
+
+		.drawing {
+			width: min(100%, 22rem);
+			margin-inline: auto;
+		}
 	}
 </style>
