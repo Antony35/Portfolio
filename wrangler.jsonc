@@ -10,5 +10,7 @@
 	"workers_dev": true,
 	// Lets pull request previews have an address. Only `wrangler deploy` applies it.
 	"preview_urls": true,
+	// Previews get their own settings, never those of production.
+	"previews": {},
 	"send_metrics": false
 }

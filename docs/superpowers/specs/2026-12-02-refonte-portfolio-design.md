@@ -208,7 +208,7 @@ Budget de l'accueil : moins de 15 Ko de JavaScript compressé, hors Turnstile.
 
 **CI**, sur le modèle de GameGuesser :
 - contrôles à chaque PR et à chaque push sur `main` ; audit le vendredi à 11:00 UTC ;
-- pas d'aperçu en ligne par PR : la relecture se fait en local, avec `pnpm dev` ;
+- à la demande, avec l'étiquette `preview`, une copie temporaire du site pour une PR (*Previews* de Cloudflare) ;
 - déploiement à chaque merge sur `main`, seulement si tout est vert, sans jamais interrompre un déploiement ;
 - release-please après le déploiement, Renovate le vendredi après-midi.
 
@@ -242,6 +242,7 @@ Pendant les travaux, l'ancien site reste en ligne tel quel : la branche `gh-page
 
 ### Le ménage après la v1.0.0 (PR 11)
 Le site évoluera peu ensuite : on vérifie en local, et on n'entretient pas d'outil inutile.
+- **Supprimé :** les aperçus en ligne par PR (`preview.yml`, réglages `previews` et `preview_urls`). La recette est gardée dans le coffre Brain pour de futurs projets.
 - **Réexaminé, outil par outil :** toute dépendance qui ne sert ni à construire, ni à déployer, ni à vérifier une mise à jour est retirée.
 - **Gardé :** `wrangler`, qui met le site en ligne et fait tourner le formulaire en local.
 
