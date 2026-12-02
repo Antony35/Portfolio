@@ -12,7 +12,10 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// The 404 page answers at any address: it has none of its own.
+const canonical = Astro.url.pathname.startsWith("/404")
+	? undefined
+	: new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -23,7 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<ThemeInit />
-		<link rel="canonical" href={canonical} />
+		{canonical && <link rel="canonical" href={canonical} />}
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<Font cssVariable="--font-title" preload />
 		<Font cssVariable="--font-text" preload={[{ weight: "400" }]} />

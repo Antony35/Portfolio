@@ -1,0 +1,69 @@
+---
+import Button from "../components/Button.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+	title="Page introuvable | Antony Huart"
+	description="Cette page n’existe pas, ou son adresse a changé. Retrouvez l’accueil du site d’Antony Huart, développeur Symfony à Tours."
+>
+	<section class="page">
+		<div class="text">
+			<h1>Le courant ne passe pas jusqu’ici.</h1>
+			<p>Cette page n’existe pas, ou son adresse a changé.</p>
+			<div><Button href="/">Revenir à l’accueil</Button></div>
+		</div>
+		{/* The circuit of the home page, with its switch open. */}
+		<svg viewBox="0 0 480 270" aria-hidden="true">
+			<path class="wire" d="M10 250H150M240 250H350V180M350 80V20H470"></path>
+			<path class="lever" d="M150 250l76-48"></path>
+			<circle class="contact" cx="150" cy="250" r="9"></circle>
+			<circle class="contact" cx="240" cy="250" r="9"></circle>
+			<path class="lamp" d="M315 95l70 70M385 95l-70 70"></path>
+			<circle class="lamp" cx="350" cy="130" r="50"></circle>
+		</svg>
+	</section>
+</Layout>
+
+<style>
+	section {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+		align-items: center;
+		gap: 3rem;
+		padding-block: clamp(3rem, 12vh, 8rem);
+	}
+
+	.text {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	svg {
+		width: 100%;
+		max-width: 30rem;
+		overflow: visible;
+	}
+
+	.wire,
+	.lever,
+	.lamp {
+		fill: none;
+		stroke: var(--color-title);
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.wire {
+		stroke: var(--color-line);
+	}
+
+	.lever {
+		stroke-width: 6;
+	}
+
+	.contact {
+		fill: var(--color-title);
+	}
+</style>
