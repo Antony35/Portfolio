@@ -130,9 +130,9 @@ Point à mieux calibrer que dans la maquette.
 | `404` | Retour vers l'accueil et les services |
 
 - **Menu :** Services, Projets, CV, Contact. « Contact » reste visible en mobile ; les autres liens sont dans un menu dépliable.
-- **Symfony d'abord, le mobile en prolongement :** Symfony reste la compétence principale. Flutter apparaît dans l'offre « outil métier », avec Cadence comme preuve. Pas de quatrième offre « application mobile ». Le titre définitif de l'accueil, avec ou sans le mobile, est choisi dans la PR 4.
+- **Deux technologies, Symfony et Flutter :** Symfony reste la compétence principale. Flutter apparaît dans l'offre « outil métier », avec Cadence comme preuve. Pas de quatrième offre « application mobile ». Le titre de l'accueil parle du web et du mobile dès le lancement ; base de travail : « Développeur Symfony à Tours. Je construis des outils métier, sur le web et sur mobile. »
 - **Les technologies, sans mur de logos :** aucune liste sur l'accueil ; une ligne précise sur la page agences ; celles du projet, avec la raison d'un choix, sur chaque page projet ; la liste complète sur le CV.
-- **Projets évolutifs :** chaque projet est un fichier de contenu. Les refontes prévues de Cadence et de Dimanche Batch mettront leur page à jour sans toucher au code, et le lancement ne les attend pas.
+- **Projets évolutifs :** chaque projet est un fichier de contenu. Les refontes prévues de Cadence (visuel, fonctionnalités) et de Dimanche Batch (passage de React Native à Flutter) mettront leur page à jour sans toucher au code, et le lancement ne les attend pas.
 - **CV :** il dit « Ouvert à un CDI à partir de l'été 2027 », seule page à en parler. L'alternance y est indiquée telle quelle. Aucun référent nommé.
 - **PDF :** généré depuis la page `/cv/`, pour n'avoir qu'un texte à tenir à jour.
 - **Disponibilité :** « Missions à partir de janvier 2027, à distance. Joignable le vendredi après-midi, en soirée et le week-end. »
