@@ -1,19 +1,46 @@
 ---
-const title = "Antony Huart, développeur Symfony à Tours";
+import Button from "../components/Button.astro";
+import Layout from "../layouts/Layout.astro";
 ---
 
-<!doctype html>
-<html lang="fr">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="robots" content="noindex" />
-		<title>{title}</title>
-	</head>
-	<body>
-		<main>
-			<h1>{title}</h1>
-			<p>Le nouveau site est en construction.</p>
-		</main>
-	</body>
-</html>
+<Layout
+	title="Antony Huart, développeur Symfony à Tours"
+	description="Développeur Symfony à Tours, je construis des outils métier sur mesure, sur le web et sur mobile, et je renforce les équipes des agences."
+>
+	<section class="hero page">
+		<h1>
+			Développeur Symfony à Tours. Je construis des outils métier, sur le web et
+			sur mobile.
+		</h1>
+		<p class="lead">
+			J’aide les agences à livrer leurs projets Symfony, et les entreprises à
+			remplacer Excel, le papier et les messages par un outil fait pour elles.
+		</p>
+		<div class="actions">
+			<Button href="mailto:contact@antonyhuart.fr">Parler de votre projet</Button>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.hero {
+		display: grid;
+		gap: 1.75rem;
+		padding-block: clamp(3rem, 10vh, 7rem);
+	}
+
+	h1 {
+		max-width: 18ch;
+	}
+
+	.lead {
+		max-width: 46ch;
+		font-size: var(--size-lead);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+</style>

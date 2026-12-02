@@ -1,0 +1,37 @@
+/*
+ * light-dark(light value, dark value) follows color-scheme, so every colour is
+ * defined once. The theme script only sets data-theme on <html>.
+ */
+:root {
+	color-scheme: light;
+
+	--color-background: light-dark(#ebeef2, #0c0f13);
+	--color-surface: light-dark(#f7f9fb, #141920);
+	--color-text: light-dark(#2f313c, #9fa1ad);
+	--color-title: light-dark(#2f313c, #dfe0e6);
+	--color-line: light-dark(#c9ced8, #262b33);
+	--color-green: light-dark(#566645, #8d9f79);
+	--color-sand: light-dark(#ebd8c1, #3e362e);
+	--color-on-sand: light-dark(#2f313c, #e6dccf);
+
+	/* Never a text colour: its contrast on the light background is only 1.85. */
+	--color-orange: light-dark(#f69b5f, #ffa265);
+	--color-on-orange: #1f2028;
+
+	--size-small: 0.9375rem;
+	--size-text: 1.0625rem;
+	--size-lead: 1.1875rem;
+	--size-title-3: 1.5rem;
+	--size-title-2: clamp(2rem, 1.3rem + 2.6vw, 3.4rem);
+	--size-title-1: clamp(2.4rem, 1.4rem + 4vw, 4.6rem);
+
+	/* Side margins, and a content width that keeps growing on large screens. */
+	--gutter: clamp(1.25rem, 4vw, 3rem);
+	--page: min(100% - 2 * var(--gutter), clamp(72rem, 80vw, 90rem));
+
+	--duration-theme: 0.5s;
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+}

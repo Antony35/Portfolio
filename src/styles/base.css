@@ -1,0 +1,108 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+}
+
+html {
+	/* 16px up to 1440px wide, then up to 20px so large screens are not empty. */
+	font-size: clamp(1rem, 0.55rem + 0.5vw, 1.25rem);
+	-webkit-text-size-adjust: none;
+	text-size-adjust: none;
+	scroll-padding-top: 6rem;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100svh;
+	background: var(--color-background);
+	color: var(--color-text);
+	font-family: var(--font-text);
+	font-size: var(--size-text);
+	line-height: 1.65;
+	transition:
+		background-color var(--duration-theme),
+		color var(--duration-theme);
+}
+
+main {
+	flex: 1;
+}
+
+h1,
+h2,
+h3 {
+	color: var(--color-title);
+	font-family: var(--font-title);
+	font-weight: 500;
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+	transition: color var(--duration-theme);
+}
+
+h1 {
+	font-size: var(--size-title-1);
+}
+
+h2 {
+	font-size: var(--size-title-2);
+}
+
+h3 {
+	font-size: var(--size-title-3);
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+}
+
+p {
+	max-width: 62ch;
+	text-wrap: pretty;
+}
+
+a {
+	color: inherit;
+	text-underline-offset: 0.25em;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+:focus-visible {
+	outline: 3px solid var(--color-green);
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+.page {
+	width: var(--page);
+	margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		/* biome-ignore lint/complexity/noImportantStyles: the visitor's choice wins over every component. */
+		animation: none !important;
+		/* biome-ignore lint/complexity/noImportantStyles: the visitor's choice wins over every component. */
+		transition: none !important;
+	}
+}
