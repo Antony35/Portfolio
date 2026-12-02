@@ -1,5 +1,7 @@
 ---
 import { Font } from "astro:assets";
+import ThemeInit from "../components/ThemeInit.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
 import "../styles/tokens.css";
 import "../styles/base.css";
 
@@ -19,12 +21,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<ThemeInit />
 		<link rel="canonical" href={canonical} />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<Font cssVariable="--font-title" preload />
 		<Font cssVariable="--font-text" preload={[{ weight: "400" }]} />
 	</head>
 	<body>
+		<header class="page"><ThemeToggle /></header>
 		<main id="contenu">
 			<slot />
 		</main>
