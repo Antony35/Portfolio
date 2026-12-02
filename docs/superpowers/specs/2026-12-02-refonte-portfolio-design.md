@@ -229,6 +229,7 @@ Chaque PR est relisible seule et laisse `main` dans un état sain.
 | 8 | **Contact** : formulaire, Worker, mentions légales, confidentialité | Un vrai message arrive dans la boîte |
 | 9 | **SEO et performance** : partage, données structurées, Lighthouse CI, release-please | Les seuils du §8 sont tenus |
 | 10 | **Mise en ligne** : domaine, redirections, suppression de la maquette | `https://antonyhuart.fr` répond |
+| 11 | **Ménage après la v1.0.0** : suppression de ce qui ne servait qu'à la construction | Il ne reste que les outils utiles à l'entretien |
 
 Pendant les travaux, l'ancien site reste en ligne tel quel : la branche `gh-pages` n'est plus modifiée avant la PR 10.
 
@@ -238,6 +239,12 @@ Pendant les travaux, l'ancien site reste en ligne tel quel : la branche `gh-page
 - **Les enregistrements MX et le SPF d'OVH ne changent pas.** Réception et envoi sont testés avant et après.
 - L'ancienne adresse GitHub Pages renvoie vers le nouveau site, et le lien du profil GitHub est mis à jour.
 - Les décisions durables (Astro, Workers, formulaire) sont notées dans le coffre Brain.
+
+### Le ménage après la v1.0.0 (PR 11)
+Le site évoluera peu ensuite : on vérifie en local, et on n'entretient pas d'outil inutile.
+- **Supprimé :** les aperçus en ligne par PR (job `preview`, réglages `previews` et `preview_urls`, environnement GitHub et aperçus restants chez Cloudflare).
+- **Réexaminé, outil par outil :** toute dépendance qui ne sert ni à construire, ni à déployer, ni à vérifier une mise à jour est retirée.
+- **Gardé :** `wrangler`, qui met le site en ligne et fait tourner le formulaire en local.
 
 ## 10. Ce qui dépend d'Antony
 
