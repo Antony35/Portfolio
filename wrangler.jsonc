@@ -1,0 +1,15 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "portfolio",
+	"compatibility_date": "2026-11-29",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	},
+	// Served on workers.dev until the launch, then on antonyhuart.fr.
+	"workers_dev": true,
+	// One isolated copy of the site per pull request (wrangler preview).
+	"preview_urls": true,
+	"previews": {},
+	"send_metrics": false
+}
