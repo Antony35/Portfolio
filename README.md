@@ -20,8 +20,6 @@ pnpm dev        # http://localhost:4321
 ```bash
 pnpm lint           # style et erreurs courantes (Biome) ; pnpm lint:fix pour corriger
 pnpm check          # types
-pnpm check:images   # format, largeur, poids et métadonnées des images
-pnpm test           # tests unitaires (Vitest)
 pnpm build          # site dans dist/
 pnpm test:e2e       # tests navigateur sur le site construit (Playwright)
 pnpm verify         # tout, dans cet ordre
@@ -33,7 +31,7 @@ La CI lance les mêmes contrôles sur chaque PR et sur `main`, plus un audit des
 
 ## Ajouter une image
 
-Les images vont dans `src/assets/`, un dossier par sujet. Astro en tire les versions servies aux visiteurs. Un original doit être en WebP, sans métadonnées, de 1600 px de large et 200 Ko au maximum :
+Les images vont dans `src/assets/`, un dossier par sujet. Astro en tire les versions servies aux visiteurs. Viser un original en WebP, de 1600 px de large et 200 Ko au maximum, et **toujours retirer les métadonnées avant de commiter** : le dépôt est public et une photo de téléphone peut contenir sa position GPS. Cette commande fait tout :
 
 ```bash
 vipsthumbnail photo.jpg --size "1600x>" --output-profile srgb -o "photo.webp[Q=80,keep=none]"
@@ -41,4 +39,4 @@ vipsthumbnail photo.jpg --size "1600x>" --output-profile srgb -o "photo.webp[Q=8
 
 Si le fichier dépasse encore 200 Ko, réduire la largeur ou la qualité (`--size "1000x>"`, `Q=75`).
 
-Les SVG sont acceptés partout, les JPEG et PNG seulement dans `src/assets/partage/` (images pour les réseaux sociaux).
+Les dessins et icônes sont en SVG. L'image de partage des réseaux sociaux reste en JPEG ou PNG.
