@@ -1,0 +1,14 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "portfolio",
+	"compatibility_date": "2026-11-29",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	},
+	// Served on workers.dev until the launch, then on antonyhuart.fr.
+	"workers_dev": true,
+	// Lets pull request previews have an address. Only `wrangler deploy` applies it.
+	"preview_urls": true,
+	"send_metrics": false
+}

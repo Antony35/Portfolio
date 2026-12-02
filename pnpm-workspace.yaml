@@ -1,0 +1,9 @@
+# Their binaries come as regular packages: the install scripts are not needed.
+allowBuilds:
+  esbuild: false
+  workerd: false
+
+# wrangler pins a ws version with a known flaw (GHSA-37g9-w4hg-h9qr).
+# Remove this once `pnpm audit` passes without it.
+overrides:
+  miniflare>ws: ^8.23.0

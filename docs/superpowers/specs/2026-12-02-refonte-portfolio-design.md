@@ -186,12 +186,12 @@ tests/           unitaires et navigateur
 4. Il envoie l'email à `contact@antonyhuart.fr`, seule destination autorisée. « Répondre » s'adresse au visiteur.
 5. La lampe s'allume et un message confirme l'envoi. **Elle ne s'allume jamais si l'envoi a échoué** : le texte saisi est conservé et l'adresse email est proposée.
 
-Rien n'est stocké. Sans JavaScript, l'adresse email reste utilisable. Depuis un aperçu de PR, l'objet commence par « [Aperçu] ».
+Rien n'est stocké. Sans JavaScript, l'adresse email reste utilisable.
 
 ### Le SEO
 - Titre, description et adresse canonique propres à chaque page ; plan du site ; `robots.txt` ; image de partage.
 - Données structurées `Person` au lancement. Celles d'une entreprise seulement quand elle existera.
-- Les aperçus en `workers.dev` sont exclus de l'indexation.
+- L'adresse `workers.dev` est exclue de l'indexation.
 
 ## 8. Les contrôles
 
@@ -208,7 +208,7 @@ Budget de l'accueil : moins de 15 Ko de JavaScript compressé, hors Turnstile.
 
 **CI**, sur le modèle de GameGuesser :
 - contrôles à chaque PR et à chaque push sur `main` ; audit le vendredi à 11:00 UTC ;
-- une adresse d'aperçu par PR (*Previews* de Cloudflare ou alias de version, à choisir dans la PR 2) ;
+- pas d'aperçu en ligne par PR : la relecture se fait en local, avec `pnpm dev` ;
 - déploiement à chaque merge sur `main`, seulement si tout est vert, sans jamais interrompre un déploiement ;
 - release-please après le déploiement, Renovate le vendredi après-midi.
 
@@ -220,7 +220,7 @@ Chaque PR est relisible seule et laisse `main` dans un état sain.
 |---|---|---|
 | 0 | Ce document | Il est validé |
 | 1 | **Socle** : Astro, pnpm, Biome, tests, CI, Renovate ; suppression de l'ancien code et de son déploiement | La CI est verte sur une page vide et le README est à jour |
-| 2 | **Déploiement** : Worker, aperçu par PR | Une PR donne une adresse à ouvrir |
+| 2 | **Déploiement** : Worker, mise en ligne depuis `main` | Un merge met la page d'attente en ligne |
 | 3 | **Base visuelle** : couleurs, polices, thème, en-tête, pied de page, 404 | Les deux thèmes passent axe |
 | 4 | **Accueil, le circuit** : interrupteur, allumage, fil, écriture | Le fil est juste à toutes les largeurs du §4 |
 | 5 | **Services** : trois visuels, trois pages | Textes validés |
@@ -229,6 +229,7 @@ Chaque PR est relisible seule et laisse `main` dans un état sain.
 | 8 | **Contact** : formulaire, Worker, mentions légales, confidentialité | Un vrai message arrive dans la boîte |
 | 9 | **SEO et performance** : partage, données structurées, Lighthouse CI, release-please | Les seuils du §8 sont tenus |
 | 10 | **Mise en ligne** : domaine, redirections, suppression de la maquette | `https://antonyhuart.fr` répond |
+| 11 | **Ménage après la v1.0.0** : suppression de ce qui ne servait qu'à la construction | Il ne reste que les outils utiles à l'entretien |
 
 Pendant les travaux, l'ancien site reste en ligne tel quel : la branche `gh-pages` n'est plus modifiée avant la PR 10.
 
@@ -238,6 +239,11 @@ Pendant les travaux, l'ancien site reste en ligne tel quel : la branche `gh-page
 - **Les enregistrements MX et le SPF d'OVH ne changent pas.** Réception et envoi sont testés avant et après.
 - L'ancienne adresse GitHub Pages renvoie vers le nouveau site, et le lien du profil GitHub est mis à jour.
 - Les décisions durables (Astro, Workers, formulaire) sont notées dans le coffre Brain.
+
+### Le ménage après la v1.0.0 (PR 11)
+Le site évoluera peu ensuite : on vérifie en local, et on n'entretient pas d'outil inutile.
+- **Réexaminé, outil par outil :** toute dépendance qui ne sert ni à construire, ni à déployer, ni à vérifier une mise à jour est retirée.
+- **Gardé :** `wrangler`, qui met le site en ligne et fait tourner le formulaire en local.
 
 ## 10. Ce qui dépend d'Antony
 

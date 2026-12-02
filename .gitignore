@@ -4,6 +4,7 @@ node_modules
 # Build
 dist
 .astro
+.wrangler
 
 # Tests
 test-results

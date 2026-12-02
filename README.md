@@ -12,7 +12,8 @@ Il faut Node 24 (`.nvmrc`) et pnpm, dont la version est fixée dans `package.jso
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:4321
+pnpm dev          # http://localhost:4321
+pnpm dev --host   # aussi sur le téléphone, connecté au même Wi-Fi
 ```
 
 ## Vérifier
@@ -28,6 +29,14 @@ pnpm verify         # tout, dans cet ordre
 Avant les premiers tests navigateur : `pnpm exec playwright install --with-deps`.
 
 La CI lance les mêmes contrôles sur chaque PR et sur `main`, plus un audit des dépendances chaque vendredi.
+
+## Déployer
+
+Rien à lancer à la main : la CI s'en charge, avec [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/).
+
+Chaque merge sur `main` met le site en ligne, une fois tous les contrôles verts. Une PR se relit en local.
+
+La configuration est dans `wrangler.jsonc`, les en-têtes HTTP dans `public/_headers`. Le dépôt a besoin de deux secrets : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Ajouter une image
 
