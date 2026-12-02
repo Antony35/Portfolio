@@ -29,6 +29,15 @@ Avant les premiers tests navigateur : `pnpm exec playwright install --with-deps`
 
 La CI lance les mêmes contrôles sur chaque PR et sur `main`, plus un audit des dépendances chaque vendredi.
 
+## Déployer
+
+Rien à lancer à la main : la CI s'en charge, avec [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/).
+
+- **Chaque PR** reçoit sa propre adresse, accessible par « View deployment » dans la PR. Elle est publique, mais exclue des moteurs de recherche.
+- **Chaque merge sur `main`** met le site en ligne, une fois tous les contrôles verts.
+
+La configuration est dans `wrangler.jsonc`, les en-têtes HTTP dans `public/_headers`. Le dépôt a besoin de deux secrets : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`.
+
 ## Ajouter une image
 
 Les images vont dans `src/assets/`, un dossier par sujet. Astro en tire les versions servies aux visiteurs. Viser un original en WebP, de 1600 px de large et 200 Ko au maximum, et **toujours retirer les métadonnées avant de commiter** : le dépôt est public et une photo de téléphone peut contenir sa position GPS. Cette commande fait tout :
