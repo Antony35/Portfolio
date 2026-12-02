@@ -207,16 +207,16 @@ Rien n'est stocké. Sans JavaScript, l'adresse email reste utilisable.
 Budget de l'accueil : moins de 15 Ko de JavaScript compressé, hors Turnstile.
 
 **CI**, sur le modèle de GameGuesser :
-- contrôles à chaque PR et à chaque push sur `main` ; audit le vendredi à 11:00 UTC ;
+- contrôles rapides à chaque PR ; tests navigateur en local avant la PR, puis sur `main` avant la mise en ligne, et sur les PR de Renovate ; audit le vendredi à 11:00 UTC ;
 - à la demande, avec l'étiquette `preview`, une copie temporaire du site pour une PR (*Previews* de Cloudflare) ;
 - déploiement à chaque merge sur `main`, seulement si tout est vert, sans jamais interrompre un déploiement ;
 - release-please après le déploiement, Renovate le vendredi après-midi.
 
 ## 9. Le découpage en PR
 
-Chaque PR est relisible seule et laisse `main` dans un état sain.
+Les étapes 3 à 10 sont regroupées en quelques gros lots. Le code se relit en local, commit par commit ; une PR est ouverte à la fin d'un lot et laisse `main` dans un état sain.
 
-| # | PR | Terminé quand |
+| # | Étape | Terminé quand |
 |---|---|---|
 | 0 | Ce document | Il est validé |
 | 1 | **Socle** : Astro, pnpm, Biome, tests, CI, Renovate ; suppression de l'ancien code et de son déploiement | La CI est verte sur une page vide et le README est à jour |

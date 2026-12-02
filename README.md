@@ -28,7 +28,7 @@ pnpm verify         # tout, dans cet ordre
 
 Avant les premiers tests navigateur : `pnpm exec playwright install --with-deps`.
 
-La CI lance les mêmes contrôles sur chaque PR et sur `main`, plus un audit des dépendances chaque vendredi.
+La CI refait les contrôles rapides sur chaque PR. Les tests navigateur, plus longs, tournent sur `main` avant chaque mise en ligne, et sur les PR de Renovate. Un audit des dépendances passe chaque vendredi.
 
 ## Déployer
 
