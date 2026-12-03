@@ -1,0 +1,219 @@
+---
+/*
+ * A spreadsheet, a handwritten note and a message each fill a line of a single
+ * tool, which then shows up on a phone too.
+ */
+import Visual from "./Visual.astro";
+
+const jobs = [
+	{ client: "Chantier Dupont", detail: "Mardi 9 h, Paul", status: "Planifié" },
+	{ client: "Mme Leroy", detail: "Fuite cuisine, Inès", status: "À rappeler" },
+	{ client: "Garage Martin", detail: "Demain 8 h, Karim", status: "Confirmé" },
+];
+---
+
+<Visual>
+	<div class="scene">
+		<div class="computer">
+			<strong>Interventions</strong>
+			{
+				jobs.map(({ client, detail, status }, index) => (
+					<div class="line" style={`--index: ${index}`}>
+						<div class="job">
+							<span>
+								{client}
+								<small>{detail}</small>
+							</span>
+							<em>{status}</em>
+						</div>
+					</div>
+				))
+			}
+		</div>
+
+		<table class="source sheet" style="--index: 0">
+			<tbody>
+				<tr><th>Client</th><th>Jour</th><th>Qui</th></tr>
+				<tr><td>Dupont</td><td>mardi ?</td><td>Paul</td></tr>
+				<tr><td>Dupont (2)</td><td>#REF!</td><td></td></tr>
+			</tbody>
+		</table>
+		<p class="source note" style="--index: 1">
+			Mme Leroy<br />fuite cuisine<br />rappeler !!
+		</p>
+		<p class="source message" style="--index: 2">
+			Je passe au garage Martin demain 8 h, ok ?
+		</p>
+
+		<div class="phone">
+			<strong>Interventions</strong>
+			{
+				jobs.map(({ client, detail }) => (
+					<span>
+						{client}
+						<small>{detail}</small>
+					</span>
+				))
+			}
+			<em>Hors ligne</em>
+		</div>
+	</div>
+</Visual>
+
+<style>
+	.scene {
+		/* The phone comes once the three lines are filled. */
+		--phone: clamp(0, (var(--progress) - 0.78) / 0.22, 1);
+		position: absolute;
+		inset: 0;
+		font-size: clamp(0.75rem, 2.7cqi, 1rem);
+	}
+
+	/* Each source leaves in turn, once it has been seen, and its line fills up when it arrives. */
+	.line,
+	.source {
+		--trip: clamp(0, (var(--progress) - 0.3 - var(--index) * 0.13) / 0.2, 1);
+	}
+
+	strong {
+		font-family: var(--font-title);
+		font-size: 1.2em;
+		font-weight: 500;
+	}
+
+	small {
+		display: block;
+		font-size: 0.9em;
+		color: var(--color-text);
+	}
+
+	em {
+		padding: 0.15em 0.7em;
+		border-radius: 99px;
+		background: var(--color-sand);
+		color: var(--color-on-sand);
+		font-size: 0.9em;
+		font-style: normal;
+		white-space: nowrap;
+	}
+
+	.computer,
+	.phone {
+		position: absolute;
+		display: grid;
+		background: var(--color-surface);
+		box-shadow: var(--halo);
+		transition: background-color var(--duration-theme);
+	}
+
+	.computer {
+		top: 44cqh;
+		left: 8cqi;
+		width: 84cqi;
+		height: 48cqh;
+		grid-template-rows: auto repeat(3, 1fr);
+		gap: 0.5em;
+		padding: 1.1em;
+		border-radius: 16px;
+		/* Makes room for the phone. */
+		translate: 0 calc(var(--phone) * -35cqh);
+	}
+
+	.line {
+		border-radius: 10px;
+		outline: 1.5px dashed var(--color-wire-off);
+		outline-offset: -1.5px;
+	}
+
+	.job {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5em;
+		height: 100%;
+		padding-inline: 0.9em;
+		border-radius: inherit;
+		background: var(--color-background);
+		opacity: clamp(0, (var(--trip) - 0.7) / 0.3, 1);
+	}
+
+	.source {
+		position: absolute;
+		transform-origin: 0 0;
+		/* --to-x and --to-y: the way from its place to its line. */
+		translate: calc(var(--trip) * var(--to-x)) calc(var(--trip) * var(--to-y));
+		scale: calc(1 - var(--trip) * 0.4);
+		opacity: clamp(0, (1 - var(--trip)) / 0.3, 1);
+	}
+
+	.sheet {
+		--to-x: 6cqi;
+		--to-y: 44cqh;
+		top: 7cqh;
+		left: 6cqi;
+		width: 54cqi;
+		border-collapse: collapse;
+		background: var(--color-surface);
+	}
+
+	th,
+	td {
+		padding: 0.4em 0.5em;
+		border: 1px solid var(--color-line);
+		font-weight: 400;
+		text-align: left;
+	}
+
+	th {
+		background: var(--color-line);
+	}
+
+	.note {
+		--to-x: -50cqi;
+		--to-y: 59cqh;
+		top: 6cqh;
+		right: 6cqi;
+		padding: 0.9em 1em;
+		/* Paper stays paper in the dark. */
+		background: #fdf6d8;
+		color: #2f313c;
+		font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+		font-size: 1.1em;
+		rotate: calc((1 - var(--trip)) * 4deg);
+	}
+
+	.message {
+		--to-x: -12cqi;
+		--to-y: 50cqh;
+		top: 29cqh;
+		left: 24cqi;
+		max-width: 56cqi;
+		padding: 0.7em 1em;
+		border-radius: 1.2em 1.2em 1.2em 0.25em;
+		background: var(--color-green);
+		color: var(--color-background);
+	}
+
+	.phone {
+		top: 52cqh;
+		right: 5cqi;
+		width: max(36cqi, 10.5em);
+		height: 60cqh;
+		align-content: start;
+		gap: 0.8em;
+		padding: 1.4em 1.1em;
+		border: 0.4em solid var(--color-title);
+		border-bottom: 0;
+		border-radius: 1.8em 1.8em 0 0;
+		translate: 0 calc((1 - var(--phone)) * 65cqh);
+	}
+
+	.phone span {
+		padding-top: 0.6em;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.phone em {
+		justify-self: start;
+	}
+</style>

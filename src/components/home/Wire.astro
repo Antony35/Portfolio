@@ -1,0 +1,40 @@
+---
+// Drawn by wire.ts, behind the content of <main>.
+---
+
+<svg data-wire="drawing" aria-hidden="true">
+	<path class="off"></path>
+	<path class="lit"></path>
+</svg>
+
+<script>
+	import "../../scripts/wire";
+</script>
+
+<style>
+	svg {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		pointer-events: none;
+	}
+
+	path {
+		fill: none;
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition: stroke var(--duration-theme);
+	}
+
+	.off {
+		stroke: var(--color-wire-off);
+	}
+
+	.lit {
+		stroke: var(--color-wire-live);
+	}
+</style>

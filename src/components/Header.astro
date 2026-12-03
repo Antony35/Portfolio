@@ -1,0 +1,140 @@
+---
+import { contactLink, navigation } from "../data/site";
+import ThemeToggle from "./ThemeToggle.astro";
+---
+
+<header>
+	<div class="bar page">
+		<a class="name" href="/">Antony Huart</a>
+		<nav aria-label="Principale">
+			<button class="open" type="button" popovertarget="menu">Menu</button>
+			{/* A popover on small screens, a plain list on large ones. */}
+			<ul id="menu" popover>
+				{navigation.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+			</ul>
+			<a href={contactLink.href}>{contactLink.label}</a>
+		</nav>
+		<ThemeToggle />
+	</div>
+</header>
+
+<script>
+	// Following a link to the same page does not close a popover by itself.
+	const menu = document.querySelector<HTMLElement>("#menu");
+	menu?.addEventListener("click", (event) => {
+		if (event.target instanceof HTMLAnchorElement && menu.matches(":popover-open")) {
+			menu.hidePopover();
+		}
+	});
+</script>
+
+<style>
+	header {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		background: var(--color-background);
+		transition: background-color var(--duration-theme);
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: clamp(0.5rem, 2vw, 1.75rem);
+		padding-block: 0.75rem;
+	}
+
+	.name {
+		margin-right: auto;
+		color: var(--color-title);
+		font-family: var(--font-title);
+		font-size: 1.15rem;
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	nav,
+	ul {
+		display: flex;
+		align-items: center;
+		gap: clamp(0.25rem, 1.5vw, 1.5rem);
+	}
+
+	nav a,
+	.name,
+	.open {
+		display: inline-flex;
+		align-items: center;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		justify-content: center;
+	}
+
+	nav a,
+	.open {
+		padding-inline: 0.35rem;
+		font-size: var(--size-small);
+		text-decoration: none;
+	}
+
+	nav a:hover,
+	.open:hover {
+		color: var(--color-title);
+		text-decoration: underline;
+	}
+
+	.open {
+		display: none;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+
+	ul {
+		position: static;
+		width: auto;
+		height: auto;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		list-style: none;
+	}
+
+	@media (width < 48rem) {
+		.open {
+			display: inline-flex;
+		}
+
+		ul:not(:popover-open) {
+			display: none;
+		}
+
+		ul {
+			position: fixed;
+			inset: 4.5rem var(--gutter) auto;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			padding: 0.5rem;
+			border: 1.5px solid var(--color-line);
+			border-radius: 16px;
+			background: var(--color-surface);
+		}
+
+		ul a {
+			justify-content: flex-start;
+			width: 100%;
+			padding: 0.75rem 1rem;
+			font-size: var(--size-lead);
+		}
+	}
+
+	/* The smallest phones: the name would touch the menu. */
+	@media (width < 22.5rem) {
+		.name {
+			font-size: 1rem;
+		}
+	}
+</style>

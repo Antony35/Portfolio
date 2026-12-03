@@ -36,7 +36,7 @@ jobs:
       - run: pnpm audit
 
   quality:
-    name: Lint, types & build
+    name: Lint, types, unit tests & build
     # The weekly run only needs the audit.
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
@@ -58,6 +58,9 @@ jobs:
       - name: Types
         run: pnpm check
 
+      - name: Unit tests
+        run: pnpm test
+
       - name: Build
         run: pnpm build
 
@@ -71,6 +74,9 @@ jobs:
   browsers:
     name: Browser tests
     needs: quality
+    # They run locally before a pull request, and here before each deployment.
+    # Renovate has nobody to run them locally, so its pull requests keep them.
+    if: github.event_name != 'pull_request' || github.event.pull_request.user.login == 'renovate[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -1,0 +1,76 @@
+---
+/* A page of old PHP is crossed out while its Symfony version is written. */
+import Frame from "./Frame.astro";
+import Visual from "./Visual.astro";
+
+const oldCode = `$id = $_GET['id'];
+$r = mysql_query(
+  "SELECT * FROM task
+   WHERE id = $id"
+);
+include 'task.html';`;
+
+const newCode = `#[Route('/taches/{id}')]
+public function show(
+    Task $task,
+): Response {
+    return $this->render(
+        'task/show.html.twig',
+        ['task' => $task],
+    );
+}`;
+---
+
+<Visual>
+	<Frame>
+		<div class="file old">
+			<strong>task.php</strong>
+			<pre>{oldCode}</pre>
+		</div>
+		<div class="file new">
+			<strong>TaskController.php</strong>
+			<pre>{newCode}</pre>
+		</div>
+	</Frame>
+</Visual>
+
+<style>
+	.file {
+		/* The old code is crossed out first, then the new one is written. */
+		--crossed: clamp(0, (var(--progress) - 0.05) / 0.3, 1);
+		--written: clamp(0, (var(--progress) - 0.3) / 0.65, 1);
+		display: grid;
+		gap: 0.4rem;
+	}
+
+	strong {
+		font-size: var(--size-small);
+		font-weight: 500;
+	}
+
+	pre {
+		font-family: ui-monospace, "JetBrains Mono", monospace;
+		font-size: clamp(0.625rem, 3.5cqi, 0.875rem);
+		line-height: 1.6;
+	}
+
+	.old pre {
+		opacity: calc(1 - var(--crossed) * 0.3);
+		text-decoration: line-through 2px
+			color-mix(
+				in srgb,
+				var(--color-orange) calc(var(--crossed) * 100%),
+				transparent
+			);
+	}
+
+	.new {
+		margin-top: 1.25rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.new pre {
+		clip-path: inset(0 0 calc((1 - var(--written)) * 100%) 0);
+	}
+</style>

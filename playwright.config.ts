@@ -14,6 +14,8 @@ export default defineConfig({
 	reporter: isCI ? [["github"], ["html", { open: "never" }]] : "list",
 	use: {
 		baseURL: url,
+		// Still pages are faster and steadier to test. The animations have their own tests.
+		contextOptions: { reducedMotion: "reduce" },
 		trace: "on-first-retry",
 	},
 	projects: [

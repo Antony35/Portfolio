@@ -1,0 +1,58 @@
+---
+import { Picture } from "astro:assets";
+import portrait from "../../assets/portrait/antony-huart.webp";
+import Node from "./Node.astro";
+---
+
+<section id="parcours" data-wire="to-left">
+	<Node>
+		<h2 data-type="title">Un développeur qui connaît le terrain</h2>
+		<p data-type="text">
+			Depuis 2023, je travaille en alternance chez TLD, un fabricant de matériel
+			d’assistance au sol pour les aéroports. J’y fais évoluer un intranet de plus
+			de 15&nbsp;000 utilisateurs, des API et des portails web. Avant, j’ai été
+			électricien dans le bâtiment pendant 7&nbsp;ans. Du chantier à l’industrie,
+			je sais qu’un bon outil doit d’abord simplifier le travail de ceux qui
+			l’utilisent.
+		</p>
+	</Node>
+	<Picture
+		class="portrait"
+		src={portrait}
+		alt="Portrait d’Antony Huart"
+		formats={["avif", "webp"]}
+		quality={80}
+		widths={[375, 750, 1125]}
+		sizes="(width < 52rem) 16rem, 375px"
+		loading="eager"
+		fetchpriority="low"
+	/>
+</section>
+
+<style>
+	section {
+		display: grid;
+		grid-template-columns: 1fr minmax(0, 18.75rem);
+		align-items: start;
+		gap: clamp(2rem, 6vw, 5rem);
+		padding: clamp(4rem, 14vh, 8rem) 0 clamp(4rem, 14vh, 8rem) var(--wire-gutter);
+	}
+
+	.portrait {
+		width: 100%;
+		background: var(--color-sand);
+		border-radius: 24px;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+	}
+
+	@media (width < 52rem) {
+		section {
+			grid-template-columns: 1fr;
+		}
+
+		.portrait {
+			max-width: 16rem;
+		}
+	}
+</style>

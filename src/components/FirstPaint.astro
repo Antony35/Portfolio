@@ -1,0 +1,49 @@
+---
+/*
+ * Goes in <head>: decides, before the first paint, what must never flash.
+ * - data-theme: the visitor's choice, or else the system.
+ * - data-lighting: the home page opens in the dark, then lights up (lighting.ts).
+ * - data-typing: the texts about to be typed start hidden (typing.ts).
+ */
+---
+
+<script is:inline>
+	{
+		const root = document.documentElement;
+		const prefers = (query) => matchMedia(`(prefers-${query})`).matches;
+		const read = (storage, key) => {
+			try {
+				return window[storage].getItem(key);
+			} catch {
+				return "blocked";
+			}
+		};
+
+		const darkSystem = prefers("color-scheme: dark");
+		const still = prefers("reduced-motion: reduce");
+		const choice = read("localStorage", "theme");
+		const theme =
+			choice === "light" || choice === "dark"
+				? choice
+				: darkSystem
+					? "dark"
+					: "light";
+
+		// Once per visit, and never for someone who asked for a dark screen.
+		const lightsUp =
+			location.pathname === "/" &&
+			theme === "light" &&
+			!darkSystem &&
+			!still &&
+			read("sessionStorage", "lit") === null;
+
+		root.dataset.theme = lightsUp ? "dark" : theme;
+		if (lightsUp) root.dataset.lighting = "off";
+
+		if (!still && window.Highlight && CSS.highlights) {
+			root.dataset.typing = "";
+			// Whatever happens to typing.ts, the texts must end up readable.
+			setTimeout(() => delete root.dataset.typing, 3000);
+		}
+	}
+</script>

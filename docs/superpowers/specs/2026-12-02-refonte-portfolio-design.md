@@ -84,6 +84,7 @@ Sans JavaScript, la page s'affiche en clair. Si l'animation fait passer la perfo
 ### Le fil
 - Il est gris devant le lecteur et s'allume jusqu'à sa position : orange en clair, gris clair en sombre.
 - Chaque section s'y branche par une boule qui s'allume à son passage.
+- La lampe au bout du fil s'allume quand le courant l'atteint.
 - Il suit les vraies positions des blocs et se recalcule quand la page change de taille.
 - En dessous de 820 px, il reste à gauche du début à la fin.
 
@@ -98,7 +99,7 @@ Sans JavaScript, la page s'affiche en clair. Si l'animation fait passer la perfo
 
 ### L'écriture rapide
 - Titres et textes s'écrivent une seule fois, à leur arrivée à l'écran.
-- Vitesse de départ : **48 caractères par seconde** pour les titres et **200** pour les textes, soit environ 20 % de moins que la maquette (60 et 260).
+- Vitesse : **70 caractères par seconde** pour les titres et **120** pour les textes. Un texte commence quand son titre est écrit, et un bloc branché sur le fil quand le courant l'atteint.
 - Le texte complet est toujours dans la page. Seule sa couleur est masquée (CSS Custom Highlight). Si le navigateur ne sait pas le faire, le texte s'affiche directement.
 
 ### Sans animation
@@ -130,13 +131,15 @@ Point à mieux calibrer que dans la maquette.
 | `404` | Retour vers l'accueil et les services |
 
 - **Menu :** Services, Projets, CV, Contact. « Contact » reste visible en mobile ; les autres liens sont dans un menu dépliable.
-- **Deux technologies, Symfony et Flutter :** Symfony reste la compétence principale. Flutter apparaît dans l'offre « outil métier », avec Cadence comme preuve. Pas de quatrième offre « application mobile ». Le titre de l'accueil parle du web et du mobile dès le lancement ; base de travail : « Développeur Symfony à Tours. Je construis des outils métier, sur le web et sur mobile. »
+- **Deux technologies, Symfony et Flutter :** Symfony reste la compétence principale. Flutter apparaît dans l'offre « outil métier », avec Cadence comme preuve. Pas de quatrième offre « application mobile ». Le titre de l'accueil parle du web et du mobile dès le lancement : « Développeur Symfony à Tours. Des applications web et mobiles pensées pour votre métier. »
 - **Les technologies, sans mur de logos :** aucune liste sur l'accueil ; une ligne précise sur la page agences ; celles du projet, avec la raison d'un choix, sur chaque page projet ; la liste complète sur le CV.
 - **Projets évolutifs :** chaque projet est un fichier de contenu. Les refontes prévues de Cadence (visuel, fonctionnalités) et de Dimanche Batch (passage de React Native à Flutter) mettront leur page à jour sans toucher au code, et le lancement ne les attend pas.
-- **CV :** il dit « Ouvert à un CDI à partir de l'été 2027 », seule page à en parler. L'alternance y est indiquée telle quelle. Aucun référent nommé.
+- **CV :** il dit « Ouvert à un CDI à partir de l'été 2027 », seule page à en parler. L'alternance y est indiquée telle quelle, comme dans le parcours de l'accueil. Aucun référent nommé.
 - **PDF :** généré depuis la page `/cv/`, pour n'avoir qu'un texte à tenir à jour.
-- **Disponibilité :** « Missions à partir de janvier 2027, à distance. Joignable le vendredi après-midi, en soirée et le week-end. »
+- **Disponibilité :** missions à distance, échanges le vendredi après-midi, en soirée ou le week-end. Aucune date de début sur le site : elle serait vite périmée.
 - **Textes :** écrits ensemble, page par page, dans la PR de chaque page. Ton direct, à la première personne, avec des faits vérifiables.
+- **Pas encore de client :** les textes décrivent ce que je propose (« je prends en charge »), jamais une habitude (« j'aide les agences »). Les projets sont présentés comme personnels.
+- **Appel à l'action :** l'accroche de l'accueil pose deux questions, une pour les agences et une pour les entreprises. Le bouton « Parlons-en » y répond et mène à la section contact, dont le titre est « Vous avez l'idée ? Je la développe. »
 
 ## 6. L'identité visuelle
 
@@ -155,9 +158,10 @@ Point à mieux calibrer que dans la maquette.
 
 ### Les images
 - **Rangement :** dans le dépôt, sous `src/assets/`, dans un dossier par sujet (`projets/cadence/`, `portrait/`…). Pas dans `public/`, qu'Astro copie sans optimiser. Aucun service d'images externe.
-- **Originaux du dépôt :** en WebP, 1600 px de large au maximum, 200 Ko au maximum, sans métadonnées. C'est une consigne, avec la commande dans le README, et non un contrôle automatique : les images sont peu nombreuses et choisies à la main.
-- **Images servies :** Astro crée au build des versions AVIF et WebP à plusieurs largeurs ; le navigateur choisit la plus adaptée. Objectif : 100 Ko au maximum par image affichée.
-- **Chargement :** différé pour tout ce qui est sous le premier écran, avec des dimensions fixées pour que rien ne saute.
+- **Originaux du dépôt :** les plus nets possible, deux fois la taille affichée, en WebP peu compressé et sans métadonnées. C'est Astro qui réduit, pas nous : compresser deux fois abîme l'image. La commande est dans le README.
+- **Images servies :** Astro crée au build des versions AVIF et WebP à plusieurs largeurs ; le navigateur choisit la plus adaptée. Objectif : 150 Ko au maximum par image affichée.
+- **Chargement :** dès l'ouverture, mais après tout le reste (priorité basse), pour ne pas attendre en descendant. Dimensions fixées, pour que rien ne saute.
+- **Captures de téléphone :** montrées à la taille d'un téléphone, côte à côte, jamais étirées sur toute la largeur.
 - **Dessins et icônes :** en SVG. Seule exception au WebP : l'image de partage, en JPEG ou PNG, mieux acceptée par les réseaux sociaux.
 
 ## 7. La technique
@@ -184,7 +188,7 @@ tests/           unitaires et navigateur
 2. `POST /api/contact` arrive au Worker. Les autres adresses sont servies directement comme fichiers.
 3. Le Worker vérifie la taille, les champs, le champ piège puis Turnstile.
 4. Il envoie l'email à `contact@antonyhuart.fr`, seule destination autorisée. « Répondre » s'adresse au visiteur.
-5. La lampe s'allume et un message confirme l'envoi. **Elle ne s'allume jamais si l'envoi a échoué** : le texte saisi est conservé et l'adresse email est proposée.
+5. Une animation, à concevoir, et un message confirment l'envoi. **Jamais si l'envoi a échoué** : le texte saisi est conservé et l'adresse email est proposée.
 
 Rien n'est stocké. Sans JavaScript, l'adresse email reste utilisable.
 
@@ -207,16 +211,16 @@ Rien n'est stocké. Sans JavaScript, l'adresse email reste utilisable.
 Budget de l'accueil : moins de 15 Ko de JavaScript compressé, hors Turnstile.
 
 **CI**, sur le modèle de GameGuesser :
-- contrôles à chaque PR et à chaque push sur `main` ; audit le vendredi à 11:00 UTC ;
-- pas d'aperçu en ligne par PR : la relecture se fait en local, avec `pnpm dev` ;
+- contrôles rapides à chaque PR ; tests navigateur en local avant la PR, puis sur `main` avant la mise en ligne, et sur les PR de Renovate ; audit le vendredi à 11:00 UTC ;
+- à la demande, avec l'étiquette `preview`, une copie temporaire du site pour une PR (*Previews* de Cloudflare) ;
 - déploiement à chaque merge sur `main`, seulement si tout est vert, sans jamais interrompre un déploiement ;
 - release-please après le déploiement, Renovate le vendredi après-midi.
 
 ## 9. Le découpage en PR
 
-Chaque PR est relisible seule et laisse `main` dans un état sain.
+Les étapes 3 à 10 sont regroupées en quelques gros lots. Le code se relit en local, commit par commit ; une PR est ouverte à la fin d'un lot et laisse `main` dans un état sain.
 
-| # | PR | Terminé quand |
+| # | Étape | Terminé quand |
 |---|---|---|
 | 0 | Ce document | Il est validé |
 | 1 | **Socle** : Astro, pnpm, Biome, tests, CI, Renovate ; suppression de l'ancien code et de son déploiement | La CI est verte sur une page vide et le README est à jour |
@@ -242,6 +246,7 @@ Pendant les travaux, l'ancien site reste en ligne tel quel : la branche `gh-page
 
 ### Le ménage après la v1.0.0 (PR 11)
 Le site évoluera peu ensuite : on vérifie en local, et on n'entretient pas d'outil inutile.
+- **Supprimé :** les aperçus en ligne par PR (`preview.yml`, réglages `previews` et `preview_urls`). La recette est gardée dans le coffre Brain pour de futurs projets.
 - **Réexaminé, outil par outil :** toute dépendance qui ne sert ni à construire, ni à déployer, ni à vérifier une mise à jour est retirée.
 - **Gardé :** `wrangler`, qui met le site en ligne et fait tourner le formulaire en local.
 
