@@ -1,7 +1,7 @@
 ---
 order: 3
 title: "Maintenance et migration"
-summary: "Votre application PHP vieillit et chaque modification devient risquée ? Je la corrige, je la mets à jour ou je la fais passer sur Symfony, sans tout refaire."
+summary: "Votre application PHP ou Symfony vieillit et chaque modification devient risquée ? Je l’examine, puis je vous dis s’il vaut mieux la corriger, la mettre à jour ou la remplacer. Diagnostic à 300 €, puis devis."
 page:
   seoTitle: "Maintenance et migration PHP et Symfony | Antony Huart"
   seoDescription: "Maintenance et migration de votre application PHP ou Symfony, toutes versions. Un diagnostic à 300 €, puis un devis. Développeur à Tours."

@@ -1,7 +1,7 @@
 ---
-order: 2
+order: 1
 title: "Outils métier sur mesure"
-summary: "Vos informations sont dispersées entre Excel, des carnets et des messages ? Je réunis tout dans un seul outil, sur ordinateur et sur téléphone, même sans réseau. Vous l’utilisez dès la première version, puis il évolue avec vous."
+summary: "Vos informations sont dispersées entre Excel, des carnets et des messages ? Je réunis tout dans un seul outil, sur ordinateur et sur téléphone Android, même sans réseau si besoin. À partir de 1 500 €, prix fixe sur devis."
 page:
   seoTitle: "Outil métier sur mesure à Tours | Antony Huart"
   seoDescription: "Votre outil métier sur mesure, pour remplacer Excel et le papier. À partir de 1 500 €, prix fixe sur devis. Développeur à Tours."

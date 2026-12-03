@@ -1,7 +1,7 @@
 ---
-order: 1
+order: 2
 title: "Renfort Symfony pour agences"
-summary: "Une fonctionnalité à livrer et une équipe déjà bien occupée ? Je prends un périmètre clair et je le livre testé. Tarif journalier : 300 €."
+summary: "Une fonctionnalité à livrer et une équipe déjà bien occupée ? Je prends un périmètre clair et je le livre testé. 300 € par jour de 7 heures, à raison de 10 à 15 heures par semaine, le soir et le week-end."
 page:
   seoTitle: "Renfort Symfony pour agences web | Antony Huart"
   seoDescription: "Renfort Symfony pour agences web : un périmètre clair, livré testé. 300 € par jour, 10 à 15 h par semaine, le soir et le week-end, à distance."
