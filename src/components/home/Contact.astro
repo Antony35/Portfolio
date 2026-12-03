@@ -13,9 +13,10 @@ import Node from "./Node.astro";
 			ou le week-end.
 		</p>
 		<div><Button href={`mailto:${contact.email}`}>{contact.email}</Button></div>
-		{/* The end of the wire. It will light up once a message is sent. */}
+		{/* The end of the wire: wire.ts lights it up when the current arrives. */}
 		<svg data-wire="end" viewBox="0 0 80 80" aria-hidden="true">
-			<circle cx="40" cy="40" r="38"></circle>
+			<circle class="glow" cx="40" cy="40" r="74"></circle>
+			<circle class="lamp" cx="40" cy="40" r="38"></circle>
 			<path d="M13 13l54 54M67 13L13 67"></path>
 		</svg>
 	</Node>
@@ -29,12 +30,38 @@ import Node from "./Node.astro";
 	svg {
 		width: 5rem;
 		margin-top: 2.5rem;
-		fill: var(--color-background);
+		overflow: visible;
 		stroke: var(--color-title);
 		stroke-width: 4;
 		stroke-linecap: round;
-		transition:
-			fill var(--duration-theme),
-			stroke var(--duration-theme);
+		transition: stroke var(--duration-theme);
+	}
+
+	path {
+		transition: stroke var(--duration-theme);
+	}
+
+	.lamp {
+		fill: var(--color-background);
+		transition: fill var(--duration-theme);
+	}
+
+	.glow {
+		fill: var(--color-orange);
+		stroke: none;
+		opacity: 0;
+		transition: opacity var(--duration-theme);
+	}
+
+	[data-lit] .lamp {
+		fill: var(--color-orange);
+	}
+
+	[data-lit] path {
+		stroke: var(--color-on-orange);
+	}
+
+	[data-lit] .glow {
+		opacity: 0.22;
 	}
 </style>

@@ -31,6 +31,7 @@ test.describe("when animations are allowed", () => {
 			await page.goto("/");
 			const nodes = page.locator("[data-node]");
 			const lit = page.locator("[data-node][data-lit]");
+			const litLamp = page.locator('[data-wire="end"][data-lit]');
 
 			await expect.poll(() => litShare(page)).toBeLessThan(0.3);
 			await expect(lit).toHaveCount(0);
@@ -38,10 +39,12 @@ test.describe("when animations are allowed", () => {
 			await scrollPageTo(page, 0.5);
 			await expect.poll(() => litShare(page)).toBeGreaterThan(0.3);
 			await expect.poll(() => litShare(page)).toBeLessThan(0.8);
+			await expect(litLamp).toHaveCount(0);
 
 			await scrollPageTo(page, 1);
 			await expect.poll(() => litShare(page)).toBeCloseTo(1, 2);
 			await expect(lit).toHaveCount(await nodes.count());
+			await expect(litLamp).toHaveCount(1);
 		});
 	}
 
@@ -64,4 +67,5 @@ test("is fully lit when the visitor turned animations off", async ({
 	await page.goto("/");
 	await expect.poll(() => litShare(page)).toBeCloseTo(1, 2);
 	await expect(page.locator("[data-node]:not([data-lit])")).toHaveCount(0);
+	await expect(page.locator('[data-wire="end"][data-lit]')).toHaveCount(1);
 });

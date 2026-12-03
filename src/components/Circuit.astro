@@ -7,15 +7,15 @@
 <div class="circuit">
 	<svg data-wire="start" viewBox="0 0 480 400" aria-hidden="true">
 		<path class="wire" d="M20 400V250H150"></path>
-		<path class="wire after large" d="M240 250H350V180M350 80V20H470"></path>
+		<path class="wire after large" d="M240 250H350V185M350 85V20H470"></path>
 		<path class="wire after small" d="M240 250H440V165"></path>
 		<path class="lever" d="M150 250H240"></path>
 		<circle class="contact" cx="150" cy="250" r="9"></circle>
 		<circle class="contact" cx="240" cy="250" r="9"></circle>
 		<g class="light">
-			<circle class="glow" cx="350" cy="130" r="120"></circle>
-			<circle class="lamp" cx="350" cy="130" r="50"></circle>
-			<path class="lamp-cross" d="M315 95l70 70M385 95l-70 70"></path>
+			<circle class="glow" cx="350" cy="135" r="98"></circle>
+			<circle class="lamp" cx="350" cy="135" r="50"></circle>
+			<path class="lamp-cross" d="M315 100l70 70M385 100l-70 70"></path>
 		</g>
 	</svg>
 	<button
@@ -126,10 +126,10 @@
 			display: none;
 		}
 
-		/* Moved to x = 440, at 70% of its size: its top is now at y = 95. */
+		/* Moved to (440, 130), at 70% of its size: its top is now at y = 95. */
 		.light {
-			transform: translateX(90px) scale(0.7);
-			transform-origin: 350px 130px;
+			transform: translate(90px, -5px) scale(0.7);
+			transform-origin: 350px 135px;
 		}
 
 		.glow {

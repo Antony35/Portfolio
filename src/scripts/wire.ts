@@ -17,6 +17,7 @@ const main = document.querySelector("main") as HTMLElement;
 const find = (name: string) =>
 	document.querySelector(`[data-wire="${name}"]`) as Element;
 const drawing = find("drawing");
+const endLamp = find("end");
 const offPath = drawing.querySelector(".off") as SVGPathElement;
 const litPath = drawing.querySelector(".lit") as SVGPathElement;
 const nodes = [...document.querySelectorAll<HTMLElement>("[data-node]")];
@@ -42,7 +43,7 @@ function box(element: Element) {
 function route(): Point[] {
 	const circuit = box(find("start"));
 	const hero = box(find("hero"));
-	const lamp = box(find("end"));
+	const lamp = box(endLamp);
 	// Custom properties keep their unit: --wire-inset is in rem.
 	const styles = getComputedStyle(document.documentElement);
 	const inset =
@@ -110,6 +111,7 @@ function moveCurrent() {
 	const arrived = reducedMotion.matches || Math.abs(delay) < 0.5;
 	litLength = arrived ? target : litLength + delay * CATCH_UP;
 	litPath.style.strokeDashoffset = String(wire.length - litLength);
+	endLamp.toggleAttribute("data-lit", litLength >= wire.length - 1);
 	if (arrived) moving = false;
 	else requestAnimationFrame(moveCurrent);
 }

@@ -84,6 +84,7 @@ Sans JavaScript, la page s'affiche en clair. Si l'animation fait passer la perfo
 ### Le fil
 - Il est gris devant le lecteur et s'allume jusqu'à sa position : orange en clair, gris clair en sombre.
 - Chaque section s'y branche par une boule qui s'allume à son passage.
+- La lampe au bout du fil s'allume quand le courant l'atteint.
 - Il suit les vraies positions des blocs et se recalcule quand la page change de taille.
 - En dessous de 820 px, il reste à gauche du début à la fin.
 
@@ -187,7 +188,7 @@ tests/           unitaires et navigateur
 2. `POST /api/contact` arrive au Worker. Les autres adresses sont servies directement comme fichiers.
 3. Le Worker vérifie la taille, les champs, le champ piège puis Turnstile.
 4. Il envoie l'email à `contact@antonyhuart.fr`, seule destination autorisée. « Répondre » s'adresse au visiteur.
-5. La lampe s'allume et un message confirme l'envoi. **Elle ne s'allume jamais si l'envoi a échoué** : le texte saisi est conservé et l'adresse email est proposée.
+5. Une animation, à concevoir, et un message confirment l'envoi. **Jamais si l'envoi a échoué** : le texte saisi est conservé et l'adresse email est proposée.
 
 Rien n'est stocké. Sans JavaScript, l'adresse email reste utilisable.
 
