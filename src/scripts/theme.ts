@@ -2,14 +2,14 @@
  * The inline script of FirstPaint.astro sets data-theme before the first paint.
  * This module handles what comes after: the buttons and the system changes.
  */
-export type Theme = "light" | "dark";
+type Theme = "light" | "dark";
 
 const KEY = "theme";
 const root = document.documentElement;
 const system = matchMedia("(prefers-color-scheme: dark)");
 const buttons = document.querySelectorAll("[data-theme-toggle]");
 
-export function currentTheme(): Theme {
+function currentTheme(): Theme {
 	return root.dataset["theme"] === "dark" ? "dark" : "light";
 }
 

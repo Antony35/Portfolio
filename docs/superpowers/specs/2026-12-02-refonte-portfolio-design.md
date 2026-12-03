@@ -98,7 +98,7 @@ Sans JavaScript, la page s'affiche en clair. Si l'animation fait passer la perfo
 
 ### L'écriture rapide
 - Titres et textes s'écrivent une seule fois, à leur arrivée à l'écran.
-- Vitesse : **100 caractères par seconde** pour les titres et **150** pour les textes. Un texte commence quand son titre est écrit.
+- Vitesse : **70 caractères par seconde** pour les titres et **120** pour les textes. Un texte commence quand son titre est écrit, et un bloc branché sur le fil quand le courant l'atteint.
 - Le texte complet est toujours dans la page. Seule sa couleur est masquée (CSS Custom Highlight). Si le navigateur ne sait pas le faire, le texte s'affiche directement.
 
 ### Sans animation
@@ -133,10 +133,12 @@ Point à mieux calibrer que dans la maquette.
 - **Deux technologies, Symfony et Flutter :** Symfony reste la compétence principale. Flutter apparaît dans l'offre « outil métier », avec Cadence comme preuve. Pas de quatrième offre « application mobile ». Le titre de l'accueil parle du web et du mobile dès le lancement ; base de travail : « Développeur Symfony à Tours. Je construis des outils métier, sur le web et sur mobile. »
 - **Les technologies, sans mur de logos :** aucune liste sur l'accueil ; une ligne précise sur la page agences ; celles du projet, avec la raison d'un choix, sur chaque page projet ; la liste complète sur le CV.
 - **Projets évolutifs :** chaque projet est un fichier de contenu. Les refontes prévues de Cadence (visuel, fonctionnalités) et de Dimanche Batch (passage de React Native à Flutter) mettront leur page à jour sans toucher au code, et le lancement ne les attend pas.
-- **CV :** il dit « Ouvert à un CDI à partir de l'été 2027 », seule page à en parler. L'alternance y est indiquée telle quelle. Aucun référent nommé.
+- **CV :** il dit « Ouvert à un CDI à partir de l'été 2027 », seule page à en parler. L'alternance y est indiquée telle quelle, comme dans le parcours de l'accueil. Aucun référent nommé.
 - **PDF :** généré depuis la page `/cv/`, pour n'avoir qu'un texte à tenir à jour.
 - **Disponibilité :** « Missions à partir de janvier 2027, à distance. Joignable le vendredi après-midi, en soirée et le week-end. »
 - **Textes :** écrits ensemble, page par page, dans la PR de chaque page. Ton direct, à la première personne, avec des faits vérifiables.
+- **Pas encore de client :** les textes décrivent ce que je propose (« je prends en charge »), jamais une habitude (« j'aide les agences »). Les projets sont présentés comme personnels.
+- **Appel à l'action :** l'accroche de l'accueil pose deux questions, une pour les agences et une pour les entreprises. Le bouton « Parlons-en » y répond et mène à la section contact, dont le titre est « Vous avez l'idée ? Je la développe. »
 
 ## 6. L'identité visuelle
 
@@ -155,9 +157,10 @@ Point à mieux calibrer que dans la maquette.
 
 ### Les images
 - **Rangement :** dans le dépôt, sous `src/assets/`, dans un dossier par sujet (`projets/cadence/`, `portrait/`…). Pas dans `public/`, qu'Astro copie sans optimiser. Aucun service d'images externe.
-- **Originaux du dépôt :** en WebP, 1600 px de large au maximum, 200 Ko au maximum, sans métadonnées. C'est une consigne, avec la commande dans le README, et non un contrôle automatique : les images sont peu nombreuses et choisies à la main.
-- **Images servies :** Astro crée au build des versions AVIF et WebP à plusieurs largeurs ; le navigateur choisit la plus adaptée. Objectif : 100 Ko au maximum par image affichée.
-- **Chargement :** différé pour tout ce qui est sous le premier écran, avec des dimensions fixées pour que rien ne saute.
+- **Originaux du dépôt :** les plus nets possible, deux fois la taille affichée, en WebP peu compressé et sans métadonnées. C'est Astro qui réduit, pas nous : compresser deux fois abîme l'image. La commande est dans le README.
+- **Images servies :** Astro crée au build des versions AVIF et WebP à plusieurs largeurs ; le navigateur choisit la plus adaptée. Objectif : 150 Ko au maximum par image affichée.
+- **Chargement :** dès l'ouverture, mais après tout le reste (priorité basse), pour ne pas attendre en descendant. Dimensions fixées, pour que rien ne saute.
+- **Captures de téléphone :** montrées à la taille d'un téléphone, côte à côte, jamais étirées sur toute la largeur.
 - **Dessins et icônes :** en SVG. Seule exception au WebP : l'image de partage, en JPEG ou PNG, mieux acceptée par les réseaux sociaux.
 
 ## 7. La technique

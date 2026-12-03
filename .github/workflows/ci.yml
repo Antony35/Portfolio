@@ -36,7 +36,7 @@ jobs:
       - run: pnpm audit
 
   quality:
-    name: Lint, types & build
+    name: Lint, types, unit tests & build
     # The weekly run only needs the audit.
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
@@ -57,6 +57,9 @@ jobs:
 
       - name: Types
         run: pnpm check
+
+      - name: Unit tests
+        run: pnpm test
 
       - name: Build
         run: pnpm build

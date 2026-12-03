@@ -14,8 +14,9 @@
 		"lint": "biome check .",
 		"lint:fix": "biome check --write .",
 		"check": "astro check",
+		"test": "vitest run",
 		"test:e2e": "playwright test",
-		"verify": "pnpm lint && pnpm check && pnpm build && pnpm test:e2e"
+		"verify": "pnpm lint && pnpm check && pnpm test && pnpm build && pnpm test:e2e"
 	},
 	"dependencies": {
 		"astro": "^7.4.14"
@@ -27,6 +28,7 @@
 		"@playwright/test": "^1.65.2",
 		"@types/node": "^24.19.4",
 		"typescript": "^6.0.3",
+		"vitest": "^5.1.2",
 		"wrangler": "^4.170.0"
 	}
 }

@@ -1,17 +1,22 @@
 ---
 // The switch is open in the dark and closed in the light: it is the theme button.
+// On phones the lamp is smaller, and its wire comes down from higher in the page:
+// --feed is how far above the drawing it starts.
 ---
 
 <div class="circuit">
-	<svg viewBox="0 0 480 400" aria-hidden="true">
-		<circle class="glow" cx="350" cy="130" r="120"></circle>
+	<svg data-wire="start" viewBox="0 0 480 400" aria-hidden="true">
 		<path class="wire" d="M20 400V250H150"></path>
-		<path class="wire after" d="M240 250H350V180M350 80V20H470"></path>
+		<path class="wire after large" d="M240 250H350V180M350 80V20H470"></path>
+		<path class="wire after small" d="M240 250H440V165"></path>
 		<path class="lever" d="M150 250H240"></path>
 		<circle class="contact" cx="150" cy="250" r="9"></circle>
 		<circle class="contact" cx="240" cy="250" r="9"></circle>
-		<circle class="lamp" cx="350" cy="130" r="50"></circle>
-		<path class="lamp-cross" d="M315 95l70 70M385 95l-70 70"></path>
+		<g class="light">
+			<circle class="glow" cx="350" cy="130" r="120"></circle>
+			<circle class="lamp" cx="350" cy="130" r="50"></circle>
+			<path class="lamp-cross" d="M315 95l70 70M385 95l-70 70"></path>
+		</g>
 	</svg>
 	<button
 		type="button"
@@ -67,6 +72,8 @@
 
 	.wire {
 		stroke: var(--color-wire-live);
+		/* Same width at any size, like the wire of the page that continues it. */
+		vector-effect: non-scaling-stroke;
 	}
 
 	.lever {
@@ -106,6 +113,44 @@
 
 	:global([data-theme="dark"]:not([data-lighting="closing"])) .lever {
 		rotate: -32deg;
+	}
+
+	@media (width >= 52rem) {
+		.small {
+			display: none;
+		}
+	}
+
+	@media (width < 52rem) {
+		.large {
+			display: none;
+		}
+
+		/* Moved to x = 440, at 70% of its size: its top is now at y = 95. */
+		.light {
+			transform: translateX(90px) scale(0.7);
+			transform-origin: 350px 130px;
+		}
+
+		.glow {
+			r: 90px;
+		}
+
+		.circuit::before {
+			content: "";
+			position: absolute;
+			top: calc(-1 * var(--feed));
+			left: calc(100% * 440 / 480 - 2px);
+			width: 4px;
+			height: calc(var(--feed) + 100% * 95 / 400 - 1px);
+			border-radius: 2px;
+			background: var(--color-wire-live);
+			transition: background-color var(--duration-theme);
+		}
+
+		:global([data-theme="dark"]) .circuit::before {
+			background: var(--color-wire-off);
+		}
 	}
 
 	/* A nudge of the lever says it can be moved. */

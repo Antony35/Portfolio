@@ -1,0 +1,39 @@
+---
+import { contact } from "../../data/site";
+import Button from "../Button.astro";
+import Node from "./Node.astro";
+---
+
+<section id="contact">
+	<Node>
+		<h2 data-type="title">Vous avez l’idée&nbsp;? Je la développe.</h2>
+		<p data-type="text">
+			Missions à partir de janvier 2027, à distance. Je suis joignable le vendredi
+			après-midi, en soirée et le week-end.
+		</p>
+		<div><Button href={`mailto:${contact.email}`}>{contact.email}</Button></div>
+		{/* The end of the wire. It will light up once a message is sent. */}
+		<svg data-wire="end" viewBox="0 0 80 80" aria-hidden="true">
+			<circle cx="40" cy="40" r="38"></circle>
+			<path d="M13 13l54 54M67 13L13 67"></path>
+		</svg>
+	</Node>
+</section>
+
+<style>
+	section {
+		padding: clamp(2rem, 8vh, 5rem) 0 clamp(2rem, 8vh, 5rem) var(--wire-gutter);
+	}
+
+	svg {
+		width: 5rem;
+		margin-top: 2.5rem;
+		fill: var(--color-background);
+		stroke: var(--color-title);
+		stroke-width: 4;
+		stroke-linecap: round;
+		transition:
+			fill var(--duration-theme),
+			stroke var(--duration-theme);
+	}
+</style>

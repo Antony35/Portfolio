@@ -1,30 +1,43 @@
 ---
 import Button from "../components/Button.astro";
 import Circuit from "../components/Circuit.astro";
-import { contact } from "../data/site";
+import Career from "../components/home/Career.astro";
+import Contact from "../components/home/Contact.astro";
+import Projects from "../components/home/Projects.astro";
+import Services from "../components/home/Services.astro";
+import Wire from "../components/home/Wire.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout
 	title="Antony Huart, développeur Symfony à Tours"
-	description="Développeur Symfony à Tours, je construis des outils métier sur mesure, sur le web et sur mobile, et je renforce les équipes des agences."
+	description="Développeur Symfony à Tours. Outils métier sur mesure, sur le web et sur mobile, et renfort pour les agences."
 >
-	<section class="hero page">
+	<section class="hero page" data-wire="hero">
 		<div class="pitch">
 			<h1 data-type="title">
 				Développeur Symfony à Tours. Je construis des outils métier, sur le web
 				et sur mobile.
 			</h1>
 			<p class="lead" data-type="text">
-				J’aide les agences à livrer leurs projets Symfony, et les entreprises à
-				remplacer Excel, le papier et les messages par un outil fait pour elles.
+				Vous êtes une agence et vous avez besoin de déléguer une partie d’un projet
+				Symfony&nbsp;? Une entreprise avec une idée d’application pour faciliter
+				votre quotidien&nbsp;?
 			</p>
 			<div class="actions">
-				<Button href={`mailto:${contact.email}`}>Parler de votre projet</Button>
+				<Button href="#contact">Parlons-en</Button>
+				<Button href="#projets" variant="quiet">Voir les projets</Button>
 			</div>
 		</div>
 		<div class="drawing"><Circuit /></div>
 	</section>
+	<div class="page">
+		<Services />
+		<Projects />
+		<Career />
+		<Contact />
+	</div>
+	<Wire />
 </Layout>
 
 <style>
@@ -33,6 +46,7 @@ import Layout from "../layouts/Layout.astro";
 		grid-template-columns: 1.15fr 1fr;
 		align-items: center;
 		gap: 2rem;
+		min-height: calc(100svh - 13rem);
 		padding-block: clamp(1.5rem, 6vh, 5rem);
 	}
 
@@ -60,11 +74,28 @@ import Layout from "../layouts/Layout.astro";
 	@media (width < 52rem) {
 		.hero {
 			grid-template-columns: 1fr;
+			align-content: center;
 		}
 
+		.actions {
+			flex-direction: column;
+			align-items: start;
+		}
+
+		/* The wire of the lamp starts beside the middle of the first button. */
 		.drawing {
-			width: min(100%, 22rem);
-			margin-inline: auto;
+			--button-height: calc(1.6rem + 1.65 * var(--size-text));
+			--feed: calc(2rem + 0.75rem + 1.5 * var(--button-height));
+			width: 22rem;
+			margin-left: auto;
+		}
+	}
+
+	/* The drawing ends at x = 20 out of 480: right above the wire of the page. */
+	@media (width < 37.5rem) {
+		.drawing {
+			width: 100%;
+			margin-left: calc(var(--wire-inset) - 100% * 20 / 480);
 		}
 	}
 </style>

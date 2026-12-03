@@ -28,6 +28,9 @@ body {
 }
 
 main {
+	/* The wire of the home page is drawn behind the content. */
+	position: relative;
+	isolation: isolate;
 	flex: 1;
 }
 

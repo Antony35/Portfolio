@@ -1,19 +1,19 @@
 /*
  * Types the texts marked data-type="title" or data-type="text" when they reach
- * the screen. The whole text stays in the page for search engines and screen
- * readers: the CSS Custom Highlight API only hides the part still to come.
+ * the screen, or when the current of the wire reaches them. The whole text stays
+ * in the page for search engines and screen readers: the CSS Custom Highlight API
+ * only hides the part still to come.
  */
-const CHARACTERS_PER_SECOND = { title: 100, text: 150 };
-const TEXT_DELAY = 900;
+const CHARACTERS_PER_SECOND = { title: 70, text: 120 };
 
 const root = document.documentElement;
 
 /** Finds the text node and the offset of a position in an element's text. */
 function locate(nodes: Text[], position: number): [Text, number] | undefined {
-	let rest = position;
+	let offset = position;
 	for (const node of nodes) {
-		if (rest < node.length) return [node, rest];
-		rest -= node.length;
+		if (offset < node.length) return [node, offset];
+		offset -= node.length;
 	}
 	return undefined;
 }
@@ -31,36 +31,43 @@ function start() {
 	CSS.highlights.set("to-type", toType);
 	CSS.highlights.set("caret", caret);
 
-	const hidden = new Map<Element, Range>();
+	const hiddenParts = new Map<Element, Range>();
 	for (const element of document.querySelectorAll("[data-type]")) {
 		const range = new Range();
 		range.selectNodeContents(element);
 		toType.add(range);
-		hidden.set(element, range);
+		hiddenParts.set(element, range);
 	}
 	// The highlight hides the texts from now on.
 	delete root.dataset["typing"];
 
-	function type(element: Element, rest: Range) {
-		const kind =
-			element.getAttribute("data-type") === "title" ? "title" : "text";
+	/** When each title is fully typed: the text below it waits for that moment. */
+	const typedAt = new Map<Element, number>();
+
+	function typeOut(element: Element, hiddenPart: Range) {
+		const isTitle = element.matches('[data-type="title"]');
+		const speed = CHARACTERS_PER_SECOND[isTitle ? "title" : "text"];
 		const nodes = textNodes(element);
-		const startsAt = performance.now() + (kind === "title" ? 0 : TEXT_DELAY);
+		let startsAt = performance.now();
+		if (isTitle) {
+			const characters = nodes.reduce((sum, node) => sum + node.length, 0);
+			typedAt.set(element, startsAt + (characters / speed) * 1000);
+		} else {
+			const title = element.parentElement?.querySelector('[data-type="title"]');
+			startsAt = Math.max(startsAt, (title && typedAt.get(title)) ?? 0);
+		}
 		const caretRange = new Range();
 
 		requestAnimationFrame(function step(now) {
 			const elapsed = Math.max(0, now - startsAt) / 1000;
-			const place = locate(
-				nodes,
-				Math.floor(elapsed * CHARACTERS_PER_SECOND[kind]),
-			);
+			const place = locate(nodes, Math.floor(elapsed * speed));
 			if (!place) {
-				toType.delete(rest);
+				toType.delete(hiddenPart);
 				caret.delete(caretRange);
 				return;
 			}
 			const [node, offset] = place;
-			rest.setStart(node, offset);
+			hiddenPart.setStart(node, offset);
 			if (elapsed > 0) {
 				caretRange.setStart(node, offset);
 				caretRange.setEnd(node, offset + 1);
@@ -73,15 +80,26 @@ function start() {
 	const observer = new IntersectionObserver(
 		(entries) => {
 			for (const { isIntersecting, target } of entries) {
-				const rest = hidden.get(target);
-				if (!isIntersecting || !rest) continue;
+				const hiddenPart = hiddenParts.get(target);
+				if (!isIntersecting || !hiddenPart) continue;
 				observer.unobserve(target);
-				type(target, rest);
+				typeOut(target, hiddenPart);
 			}
 		},
 		{ rootMargin: "0px 0px -10% 0px" },
 	);
-	for (const element of hidden.keys()) observer.observe(element);
+
+	for (const [element, hiddenPart] of hiddenParts) {
+		const node = element.closest("[data-node]");
+		// Branched on the wire: the current decides (wire.ts). Elsewhere, the screen.
+		if (!node) observer.observe(element);
+		else if (node.hasAttribute("data-lit")) typeOut(element, hiddenPart);
+		else {
+			node.addEventListener("lit", () => typeOut(element, hiddenPart), {
+				once: true,
+			});
+		}
+	}
 }
 
 // FirstPaint.astro sets data-typing only when the browser and the visitor allow it.

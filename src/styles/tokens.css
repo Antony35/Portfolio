@@ -40,6 +40,10 @@
 	--gutter: clamp(1.25rem, 4vw, 3rem);
 	--page: min(100% - 2 * var(--gutter), clamp(72rem, 80vw, 90rem));
 
+	/* The wire of the home page: its distance to the edge, and the room it takes. */
+	--wire-inset: 0.875rem;
+	--wire-gutter: clamp(2.6rem, 7vw, 6.5rem);
+
 	--duration-theme: 0.5s;
 }
 

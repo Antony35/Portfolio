@@ -14,10 +14,38 @@ test.describe("when animations are allowed", () => {
 		await expect(page.getByRole("heading", { level: 1 })).toHaveText(
 			/^Développeur Symfony à Tours\..*sur mobile\.$/,
 		);
-		expect(await leftToType(page)).toBeGreaterThan(0);
-		await expect.poll(() => leftToType(page), { timeout: 5000 }).toBe(0);
+		const atFirst = await leftToType(page);
+		expect(atFirst).toBeGreaterThan(0);
 		await expect(page.locator("html")).not.toHaveAttribute("data-typing");
+
+		// The title and the text of the first screen, while the others wait.
+		await expect
+			.poll(() => leftToType(page), { timeout: 5000 })
+			.toBe(atFirst - 2);
+		await page
+			.getByRole("heading", { level: 2 })
+			.last()
+			.scrollIntoViewIfNeeded();
+		await expect
+			.poll(() => leftToType(page), { timeout: 5000 })
+			.toBeLessThan(atFirst - 2);
 	});
+
+	for (const [width, height] of [
+		[1280, 720],
+		[1440, 1400],
+		[390, 1200],
+	] as const) {
+		test(`leaves the services for later on arrival at ${width} x ${height}`, async ({
+			page,
+		}) => {
+			await page.setViewportSize({ width, height });
+			await page.goto("/");
+			const atFirst = await leftToType(page);
+			await page.waitForTimeout(3000);
+			expect(await leftToType(page)).toBe(atFirst - 2);
+		});
+	}
 });
 
 test("shows the texts at once when the visitor turned animations off", async ({

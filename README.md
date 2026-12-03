@@ -21,6 +21,7 @@ pnpm dev --host   # aussi sur le téléphone, connecté au même Wi-Fi
 ```bash
 pnpm lint           # style et erreurs courantes (Biome) ; pnpm lint:fix pour corriger
 pnpm check          # types
+pnpm test           # tests unitaires (Vitest)
 pnpm build          # site dans dist/
 pnpm test:e2e       # tests navigateur sur le site construit (Playwright)
 pnpm verify         # tout, dans cet ordre
@@ -40,12 +41,15 @@ La configuration est dans `wrangler.jsonc`, les en-têtes HTTP dans `public/_hea
 
 ## Ajouter une image
 
-Les images vont dans `src/assets/`, un dossier par sujet. Astro en tire les versions servies aux visiteurs. Viser un original en WebP, de 1600 px de large et 200 Ko au maximum, et **toujours retirer les métadonnées avant de commiter** : le dépôt est public et une photo de téléphone peut contenir sa position GPS. Cette commande fait tout :
+Les images vont dans `src/assets/`, un dossier par sujet. Astro en tire au build des versions légères à plusieurs tailles : l'original doit donc rester **net**, deux fois plus large que son affichage et peu compressé.
+
+**Toujours retirer les métadonnées avant de commiter** : le dépôt est public, et une photo de téléphone peut contenir sa position GPS. Ces commandes le font :
 
 ```bash
-vipsthumbnail photo.jpg --size "1600x>" --output-profile srgb -o "photo.webp[Q=80,keep=none]"
+# une photo
+vipsthumbnail photo.jpg --size "1200x>" --output-profile srgb -o "photo.webp[Q=90,keep=none]"
+# une capture d'écran, sans perte
+vipsthumbnail capture.png --size "2400x>" -o "capture.webp[lossless,keep=none]"
 ```
-
-Si le fichier dépasse encore 200 Ko, réduire la largeur ou la qualité (`--size "1000x>"`, `Q=75`).
 
 Les dessins et icônes sont en SVG. L'image de partage des réseaux sociaux reste en JPEG ou PNG.

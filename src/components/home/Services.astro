@@ -1,0 +1,44 @@
+---
+import { getCollection } from "astro:content";
+import Node from "./Node.astro";
+
+const services = (await getCollection("services")).sort(
+	(a, b) => a.data.order - b.data.order,
+);
+---
+
+<section id="services" aria-label="Services">
+	{
+		services.map(({ data }) => (
+			<article>
+				<Node>
+					<h2 data-type="title">{data.title}</h2>
+					<p data-type="text">{data.summary}</p>
+				</Node>
+			</article>
+		))
+	}
+</section>
+
+<style>
+	section {
+		display: grid;
+		gap: clamp(5rem, 22vh, 12rem);
+		padding: 12rem 0 12rem var(--wire-gutter);
+	}
+
+	h2 {
+		max-width: 16ch;
+	}
+
+	p {
+		max-width: 44ch;
+		font-size: var(--size-lead);
+	}
+
+	@media (width < 52rem) {
+		section {
+			padding-block: 5rem;
+		}
+	}
+</style>
