@@ -19,11 +19,12 @@ page:
       - "Chez TLD, un fabricant de matériel d’assistance au sol pour les aéroports, où je travaille en alternance, j’ai créé un outil dans l’intranet. Il permet aux équipes de rédiger leurs demandes d’évolution au même endroit, dans un cadre commun."
       - "Côté mobile, j’ai créé Cadence, une application personnelle qui fonctionne sans connexion."
     screenshots:
-      - image: ../../assets/projets/cadence/accueil.webp
-        alt: "Accueil de Cadence : la liste des enchaînements à réviser"
-      - image: ../../assets/projets/cadence/seance.webp
-        alt: "Une séance dans Cadence : la répétition en cours"
-    caption: "Cadence, application personnelle"
+      images:
+        - image: ../../assets/projets/cadence/accueil.webp
+          alt: "Accueil de Cadence : la liste des enchaînements à réviser"
+        - image: ../../assets/projets/cadence/seance.webp
+          alt: "Une séance dans Cadence : la répétition en cours"
+      caption: "Cadence, application personnelle"
   steps:
     - title: "Vous me montrez votre quotidien"
       text: "Vos fichiers, vos carnets, ce qui vous fait perdre du temps."

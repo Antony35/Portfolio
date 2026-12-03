@@ -6,17 +6,21 @@ import Node from "../../components/home/Node.astro";
 import { visuals } from "../../components/home/visuals";
 import Wire from "../../components/home/Wire.astro";
 import Lamp from "../../components/Lamp.astro";
+import Portrait from "../../components/Portrait.astro";
 import { contact } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
 
 export async function getStaticPaths() {
 	const services = await getCollection("services");
-	return services.flatMap(({ id, data: { page } }) =>
-		page ? [{ params: { service: id }, props: { page } }] : [],
-	);
+	return services.map(({ id, data: { page } }) => ({
+		params: { service: id },
+		props: { page },
+	}));
 }
 
 const { page } = Astro.props;
+const { tasksNote } = page;
+const { screenshots } = page.example;
 const Visual = visuals[Astro.params.service];
 const email = `mailto:${contact.email}?subject=${encodeURIComponent(page.contact.emailSubject)}`;
 /** "passe-t-il" must not be cut at the end of a line. */
@@ -36,16 +40,39 @@ const splitHyphenated = (text: string) => text.split(/(\S+-\S+)/);
 
 		<section class="split">
 			<h2 data-type="title">Ce que je prends en charge</h2>
-			<ul class="tasks" role="list">
+			<div>
+				<ul class="tasks" role="list">
+					{
+						page.tasks.map((task) => (
+							<li>
+								{"title" in task ? (
+									<>
+										<h3 data-type="title">{task.title}</h3>
+										<p data-type="text">{task.text}</p>
+									</>
+								) : (
+									<p data-type="text">
+										<b>{task.start}</b> {task.text}
+									</p>
+								)}
+							</li>
+						))
+					}
+				</ul>
 				{
-					page.tasks.map(({ title, text }) => (
-						<li>
-							<h3 data-type="title">{title}</h3>
-							<p data-type="text">{text}</p>
-						</li>
-					))
+					tasksNote && (
+						<p class="note" data-type="text">
+							{tasksNote.text}
+							{tasksNote.link && (
+								<>
+									{" "}
+									<a href={tasksNote.link.href}>{tasksNote.link.label}</a>.
+								</>
+							)}
+						</p>
+					)
 				}
-			</ul>
+			</div>
 		</section>
 
 		<section class="example split">
@@ -53,25 +80,29 @@ const splitHyphenated = (text: string) => text.split(/(\S+-\S+)/);
 				<h2 data-type="title">Un exemple réel</h2>
 				{page.example.paragraphs.map((text) => <p data-type="text">{text}</p>)}
 			</div>
-			<figure>
-				<div class="phones">
-					{
-						page.example.screenshots.map(({ image, alt }) => (
-							<Picture
-								src={image}
-								alt={alt}
-								formats={["avif", "webp"]}
-								quality={80}
-								widths={[220, 350, 540]}
-								sizes="(width < 36rem) 40vw, 270px"
-								loading="eager"
-								fetchpriority="low"
-							/>
-						))
-					}
-				</div>
-				<figcaption>{page.example.caption}</figcaption>
-			</figure>
+			{
+				screenshots ? (
+					<figure>
+						<div class="phones">
+							{screenshots.images.map(({ image, alt }) => (
+								<Picture
+									src={image}
+									alt={alt}
+									formats={["avif", "webp"]}
+									quality={80}
+									widths={[220, 350, 540]}
+									sizes="(width < 36rem) 40vw, 270px"
+									loading="eager"
+									fetchpriority="low"
+								/>
+							))}
+						</div>
+						<figcaption>{screenshots.caption}</figcaption>
+					</figure>
+				) : (
+					<Portrait />
+				)
+			}
 		</section>
 
 		<div class="wired" data-wire="service">
@@ -131,7 +162,13 @@ const splitHyphenated = (text: string) => text.split(/(\S+-\S+)/);
 			</section>
 
 			<section class="contact" id="contact">
-				<h2 data-type="title">{page.contact.title}</h2>
+				<h2 data-type="title">
+					{
+						splitHyphenated(page.contact.title).map((part, index) =>
+							index % 2 ? <span>{part}</span> : part,
+						)
+					}
+				</h2>
 				<p data-type="text">{page.contact.text}</p>
 				<div class="actions">
 					<Button href={email}>Parlons-en</Button>
@@ -207,6 +244,26 @@ const splitHyphenated = (text: string) => text.split(/(\S+-\S+)/);
 	.tasks li:first-child {
 		padding-top: 0.4rem;
 		border-top: 0;
+	}
+
+	b {
+		color: var(--color-title);
+		font-weight: 500;
+	}
+
+	/* Above the note. */
+	.tasks:not(:last-child) {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.note {
+		padding-top: 1.75rem;
+	}
+
+	/* Room for a finger, without moving the lines apart. */
+	.note a {
+		padding-block: 0.75rem;
+		color: var(--color-title);
 	}
 
 	/* A real example */
@@ -319,6 +376,7 @@ const splitHyphenated = (text: string) => text.split(/(\S+-\S+)/);
 		line-height: 1.15;
 		letter-spacing: -0.02em;
 		word-spacing: 0.08em;
+		text-wrap: balance;
 	}
 
 	/* Questions */
@@ -351,7 +409,8 @@ const splitHyphenated = (text: string) => text.split(/(\S+-\S+)/);
 		letter-spacing: -0.01em;
 	}
 
-	summary span {
+	summary span,
+	.contact span {
 		white-space: nowrap;
 	}
 

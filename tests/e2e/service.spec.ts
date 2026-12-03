@@ -14,50 +14,74 @@ const wireBottom = (page: Page) =>
 		.locator('[data-wire="drawing"] .off')
 		.evaluate((path) => (path as SVGPathElement).getBBox().height);
 
-test("keeps the visitor on the page down to the contact", async ({ page }) => {
-	await page.goto(PATH);
-	const nav = page.getByRole("navigation", { name: "Principale" });
-	await expect(nav.getByRole("link", { name: "Services" })).toHaveAttribute(
-		"aria-current",
-		"true",
-	);
-	await expect(nav.getByRole("link", { name: "Contact" })).toHaveAttribute(
-		"href",
-		"#contact",
-	);
-	await page.getByRole("link", { name: "Parlons-en" }).first().click();
-	await expect(page).toHaveURL(`${PATH}#contact`);
-	await expect(page.locator("#contact h2")).toBeInViewport();
-	await expect(
-		page.locator("#contact").getByRole("link", { name: "Parlons-en" }),
-	).toHaveAttribute(
-		"href",
-		"mailto:contact@antonyhuart.fr?subject=Outil%20m%C3%A9tier%20sur%20mesure",
-	);
-});
-
-for (const [width, height] of [
-	[360, 740],
-	[1280, 720],
+for (const [path, emailSubject] of [
+	[PATH, "Outil métier sur mesure"],
+	["/services/renfort-symfony-agence/", "Renfort Symfony"],
+	["/services/maintenance-migration-symfony/", "Maintenance et migration"],
 ] as const) {
-	test(`shows the promise and its button at once at ${width} x ${height}`, async ({
-		page,
-	}) => {
-		await page.setViewportSize({ width, height });
-		await page.goto(PATH);
-		await expect(
-			page.getByRole("link", { name: "Parlons-en" }).first(),
-		).toBeInViewport({ ratio: 1 });
+	test.describe(path, () => {
+		test("keeps the visitor on the page down to the contact", async ({
+			page,
+		}) => {
+			await page.goto(path);
+			const nav = page.getByRole("navigation", { name: "Principale" });
+			await expect(nav.getByRole("link", { name: "Services" })).toHaveAttribute(
+				"aria-current",
+				"true",
+			);
+			await expect(nav.getByRole("link", { name: "Contact" })).toHaveAttribute(
+				"href",
+				"#contact",
+			);
+			await page.getByRole("link", { name: "Parlons-en" }).first().click();
+			await expect(page).toHaveURL(`${path}#contact`);
+			await expect(page.locator("#contact h2")).toBeInViewport();
+			await expect(
+				page.locator("#contact").getByRole("link", { name: "Parlons-en" }),
+			).toHaveAttribute(
+				"href",
+				`mailto:contact@antonyhuart.fr?subject=${encodeURIComponent(emailSubject)}`,
+			);
+		});
+
+		for (const [width, height] of [
+			[360, 740],
+			[1280, 720],
+		] as const) {
+			test(`shows the promise and its button at once at ${width} x ${height}`, async ({
+				page,
+			}) => {
+				await page.setViewportSize({ width, height });
+				await page.goto(path);
+				await expect(
+					page.getByRole("link", { name: "Parlons-en" }).first(),
+				).toBeInViewport({ ratio: 1 });
+			});
+		}
+
+		test("has touch targets of at least 44 px", async ({ page }) => {
+			await page.setViewportSize({ width: 360, height: 740 });
+			await page.goto(path);
+			for (const target of await page.locator("main a, summary").all()) {
+				const box = await target.boundingBox();
+				expect(Math.round(box?.height ?? 0)).toBeGreaterThanOrEqual(44);
+			}
+		});
 	});
 }
 
-test("has touch targets of at least 44 px", async ({ page }) => {
-	await page.setViewportSize({ width: 360, height: 740 });
-	await page.goto(PATH);
-	for (const target of await page.locator("main a, summary").all()) {
-		const box = await target.boundingBox();
-		expect(Math.round(box?.height ?? 0)).toBeGreaterThanOrEqual(44);
-	}
+test("leads the agencies with a whole application to the maintenance page", async ({
+	page,
+}) => {
+	await page.goto("/services/renfort-symfony-agence/");
+	await page
+		.getByRole("main")
+		.getByRole("link", { name: "Maintenance et migration" })
+		.click();
+	await expect(page).toHaveURL("/services/maintenance-migration-symfony/");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+		"Maintenance et migration de votre application PHP ou Symfony",
+	);
 });
 
 test("redraws the wire down to the lamp when a question opens", async ({
