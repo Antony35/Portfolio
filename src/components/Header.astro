@@ -1,6 +1,9 @@
 ---
 import { contactLink, navigation } from "../data/site";
 import ThemeToggle from "./ThemeToggle.astro";
+
+// A service page has its own contact section: no need to leave it.
+const onService = Astro.url.pathname.startsWith("/services/");
 ---
 
 <header>
@@ -10,9 +13,20 @@ import ThemeToggle from "./ThemeToggle.astro";
 			<button class="open" type="button" popovertarget="menu">Menu</button>
 			{/* A popover on small screens, a plain list on large ones. */}
 			<ul id="menu" popover>
-				{navigation.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+				{
+					navigation.map(({ label, href }) => (
+						<li>
+							<a
+								href={href}
+								aria-current={onService && href === "/#services" ? "true" : undefined}
+							>
+								{label}
+							</a>
+						</li>
+					))
+				}
 			</ul>
-			<a href={contactLink.href}>{contactLink.label}</a>
+			<a href={onService ? "#contact" : contactLink.href}>{contactLink.label}</a>
 		</nav>
 		<ThemeToggle />
 	</div>
@@ -82,6 +96,12 @@ import ThemeToggle from "./ThemeToggle.astro";
 	.open:hover {
 		color: var(--color-title);
 		text-decoration: underline;
+	}
+
+	/* The section the visitor is in. */
+	nav [aria-current] {
+		color: var(--color-title);
+		text-decoration: underline 2px;
 	}
 
 	.open {

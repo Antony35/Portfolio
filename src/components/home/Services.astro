@@ -1,19 +1,11 @@
 ---
 import { getCollection } from "astro:content";
 import Node from "./Node.astro";
-import Migration from "./visuals/Migration.astro";
-import OneTool from "./visuals/OneTool.astro";
-import Ticket from "./visuals/Ticket.astro";
+import { visuals } from "./visuals";
 
 const services = (await getCollection("services")).sort(
 	(a, b) => a.data.order - b.data.order,
 );
-/** By the name of the file of each service. */
-const visuals: Record<string, typeof Ticket> = {
-	"renfort-symfony-agence": Ticket,
-	"outil-metier-sur-mesure": OneTool,
-	"maintenance-migration-symfony": Migration,
-};
 ---
 
 <section id="services">

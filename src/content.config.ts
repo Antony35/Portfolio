@@ -2,13 +2,46 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+const titledText = z.object({ title: z.string(), text: z.string() });
+
 const services = defineCollection({
 	loader: glob({ pattern: "*.md", base: "src/content/services" }),
-	schema: z.object({
-		order: z.number(),
-		title: z.string(),
-		summary: z.string(),
-	}),
+	schema: ({ image }) =>
+		z.object({
+			/** On the home page. */
+			order: z.number(),
+			title: z.string(),
+			summary: z.string(),
+			/** The page of the service, in the order of its sections. */
+			page: z
+				.object({
+					seoTitle: z.string(),
+					seoDescription: z.string(),
+					heading: z.string(),
+					intro: z.string(),
+					tasks: z.array(titledText),
+					example: z.object({
+						paragraphs: z.array(z.string()),
+						screenshots: z.array(z.object({ image: image(), alt: z.string() })),
+						caption: z.string(),
+					}),
+					steps: z.array(titledText),
+					prices: z.array(
+						z.object({
+							label: z.string(),
+							/** What the visitor looks for: shown larger than the text. */
+							amount: z.string().optional(),
+							text: z.string(),
+						}),
+					),
+					questions: z.array(
+						z.object({ question: z.string(), answer: z.array(z.string()) }),
+					),
+					contact: titledText.extend({ emailSubject: z.string() }),
+				})
+				// Until the three pages are written.
+				.optional(),
+		}),
 });
 
 const projets = defineCollection({

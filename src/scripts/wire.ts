@@ -1,6 +1,7 @@
 /*
- * The wire that guides the reader through the home page. It follows the real
- * positions of the blocks marked data-wire, and lights up down to the reader.
+ * The wire that guides the reader through the home page and the service pages.
+ * It follows the real positions of the blocks marked data-wire, and lights up
+ * down to the reader.
  */
 import { drawWire, type Point } from "./wire-path";
 
@@ -20,10 +21,12 @@ const drawing = find("drawing");
 const endLamp = find("end");
 const offPath = drawing.querySelector(".off") as SVGPathElement;
 const litPath = drawing.querySelector(".lit") as SVGPathElement;
+/** The part of a service page that the wire runs along. */
+const wired = document.querySelector('[data-wire="service"]');
 const nodes = [...document.querySelectorAll<HTMLElement>("[data-node]")];
 
 let wire = drawWire([]);
-/** The line under the circuit is always lit, down to the first corner. */
+/** On the home page, the line under the circuit is lit down to the first corner. */
 let alwaysLit = 0;
 let litLength = 0;
 let moving = false;
@@ -40,15 +43,41 @@ function box(element: Element) {
 	};
 }
 
-function route(): Point[] {
-	const circuit = box(find("start"));
-	const hero = box(find("hero"));
-	const lamp = box(endLamp);
+/** The distance between the wire and the edge of the content, in pixels. */
+function wireInset(): number {
 	// Custom properties keep their unit: --wire-inset is in rem.
 	const styles = getComputedStyle(document.documentElement);
-	const inset =
+	return (
 		Number.parseFloat(styles.getPropertyValue("--wire-inset")) *
-		Number.parseFloat(styles.fontSize);
+		Number.parseFloat(styles.fontSize)
+	);
+}
+
+/** Down the left side, then into the lamp. */
+function lastLines(left: number): Point[] {
+	const lamp = box(endLamp);
+	const middle = (lamp.top + lamp.bottom) / 2;
+	return [
+		{ x: left, y: middle },
+		{ x: lamp.left, y: middle },
+	];
+}
+
+/** Straight from the ball of the first step to the lamp. */
+function serviceRoute(wired: Element): Point[] {
+	const left = box(wired).left + wireInset();
+	const title = nodes[0]?.firstElementChild;
+	if (!title) return lastLines(left);
+	// The ball is on the first line of the title, see Node.astro.
+	const ball =
+		box(title).top + Number.parseFloat(getComputedStyle(title).lineHeight) / 2;
+	return [{ x: left, y: ball }, ...lastLines(left)];
+}
+
+function homeRoute(): Point[] {
+	const circuit = box(find("start"));
+	const hero = box(find("hero"));
+	const inset = wireInset();
 	const left = hero.left + inset;
 	const right = hero.right - inset;
 
@@ -71,9 +100,7 @@ function route(): Point[] {
 			{ x: left, y: toLeft },
 		);
 	}
-	const lampMiddle = (lamp.top + lamp.bottom) / 2;
-	points.push({ x: left, y: lampMiddle }, { x: lamp.left, y: lampMiddle });
-	return points;
+	return [...points, ...lastLines(left)];
 }
 
 /** Where the reader is on the screen: it ends at the bottom, to reach the lamp. */
@@ -117,16 +144,17 @@ function moveCurrent() {
 }
 
 function draw() {
-	const points = route();
+	const points = wired ? serviceRoute(wired) : homeRoute();
 	wire = drawWire(points);
-	alwaysLit = (points[1]?.y ?? 0) - (points[0]?.y ?? 0);
+	if (!wired) alwaysLit = (points[1]?.y ?? 0) - (points[0]?.y ?? 0);
 	offPath.setAttribute("d", wire.path);
 	litPath.setAttribute("d", wire.path);
 	litPath.style.strokeDasharray = `${wire.length} ${wire.length}`;
 	update();
 }
 
-// Fires once at the start, then whenever a text, an image or the window resizes.
+// Fires once at the start, then whenever a text, an image or the window resizes,
+// or a question opens.
 new ResizeObserver(draw).observe(main);
 addEventListener("scroll", update, { passive: true });
 reducedMotion.addEventListener("change", update);
