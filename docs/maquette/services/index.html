@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outil métier sur mesure à Tours | Antony Huart</title>
+<meta name="description" content="Votre outil métier sur mesure, pour remplacer Excel et le papier. À partir de 1 500 €, prix fixe sur devis. Développeur à Tours.">
+<script>
+// Comme FirstPaint.astro, sans mémoriser le choix.
+{
+  const root = document.documentElement;
+  root.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && window.Highlight && CSS.highlights) {
+    root.dataset.typing = "";
+    setTimeout(() => delete root.dataset.typing, 3000);
+  }
+}
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="../../../src/styles/tokens.css">
+<link rel="stylesheet" href="../../../src/styles/base.css">
+<link rel="stylesheet" href="composants.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header>
+  <div class="bar page">
+    <a class="name" href="#">Antony Huart</a>
+    <nav aria-label="Principale">
+      <button class="open" type="button" popovertarget="menu">Menu</button>
+      <ul id="menu" popover>
+        <li><a href="#" aria-current="true">Services</a></li>
+        <li><a href="#">Projets</a></li>
+        <li><a href="#">CV</a></li>
+      </ul>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Thème sombre">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="service page">
+
+  <!-- 1. Promesse -->
+  <section class="promise split">
+    <div class="pitch">
+      <h1 data-type="title">Un outil métier sur mesure pour remplacer Excel et le papier</h1>
+      <p data-type="text">Le planning est dans Excel, les notes dans un carnet et le reste dans vos messages. Quand quelqu’un cherche une information, c’est vous qu’on appelle. Je crée un outil métier sur mesure, adapté à votre façon de travailler&nbsp;: vous notez une information une fois, et les bonnes personnes la retrouvent.</p>
+      <a class="button main" href="#contact">Parlons-en</a>
+    </div>
+    <!-- OneTool.astro, tel quel -->
+    <div class="visual" data-visual aria-hidden="true"><div class="scene">
+      <div class="computer"><strong>Interventions</strong>
+        <div class="line" style="--index: 0"><div class="job"><span>Chantier Dupont<small>Mardi 9 h, Paul</small></span><em>Planifié</em></div></div>
+        <div class="line" style="--index: 1"><div class="job"><span>Mme Leroy<small>Fuite cuisine, Inès</small></span><em>À rappeler</em></div></div>
+        <div class="line" style="--index: 2"><div class="job"><span>Garage Martin<small>Demain 8 h, Karim</small></span><em>Confirmé</em></div></div>
+      </div>
+      <table class="source sheet" style="--index: 0"><tbody><tr><th>Client</th><th>Jour</th><th>Qui</th></tr><tr><td>Dupont</td><td>mardi ?</td><td>Paul</td></tr><tr><td>Dupont (2)</td><td>#REF!</td><td></td></tr></tbody></table>
+      <p class="source note" style="--index: 1">Mme Leroy<br>fuite cuisine<br>rappeler !!</p>
+      <p class="source message" style="--index: 2">Je passe au garage Martin demain 8 h, ok ?</p>
+      <div class="phone"><strong>Interventions</strong><span>Chantier Dupont<small>Mardi 9 h, Paul</small></span><span>Mme Leroy<small>Fuite cuisine, Inès</small></span><span>Garage Martin<small>Demain 8 h, Karim</small></span><em>Hors ligne</em></div>
+    </div></div>
+  </section>
+
+  <!-- 2. Ce que je prends en charge -->
+  <section class="split">
+    <h2 data-type="title">Ce que je prends en charge</h2>
+    <ul class="rows" role="list">
+      <li><h3 data-type="title">Remplacer vos fichiers et vos carnets</h3><p data-type="text">Vous notez une information une seule fois, et vous choisissez qui peut la voir. Moins de ressaisie, moins d’erreurs.</p></li>
+      <li><h3 data-type="title">Suivre le travail de l’équipe</h3><p data-type="text">Vous voyez ce qui est fait et ce qui reste à faire. Chacun accède à ce qui le concerne, selon vos règles.</p></li>
+      <li><h3 data-type="title">Travailler au bureau et sur le terrain</h3><p data-type="text">Votre outil s’ouvre dans le navigateur. Si vous en avez besoin, je crée aussi une application pour téléphone Android, utilisable même sans réseau.</p></li>
+    </ul>
+  </section>
+
+  <!-- 3. Un exemple réel -->
+  <section class="example split">
+    <div class="text">
+      <h2 data-type="title">Un exemple réel</h2>
+      <p data-type="text">Chez TLD, un fabricant de matériel d’assistance au sol pour les aéroports, où je travaille en alternance, j’ai créé un outil dans l’intranet. Il permet aux équipes de rédiger leurs demandes d’évolution au même endroit, dans un cadre commun.</p>
+      <p data-type="text">Côté mobile, j’ai créé Cadence, une application personnelle qui fonctionne sans connexion.</p>
+    </div>
+    <div class="phones">
+      <img src="../../../src/assets/projets/cadence/accueil.webp" alt="Accueil de Cadence : la liste des enchaînements à réviser">
+      <img src="../../../src/assets/projets/cadence/seance.webp" alt="Une séance dans Cadence : la répétition en cours">
+    </div>
+  </section>
+
+  <div class="wired">
+    <svg class="wire" aria-hidden="true"><path class="off"/><path class="lit"/></svg>
+
+    <!-- 4. Le déroulement : autant d'étapes que nécessaire -->
+    <section class="steps">
+      <h2 data-type="title">Comment ça se passe</h2>
+      <ol role="list">
+        <li class="node" data-node><h3 data-type="title">Vous me montrez votre quotidien</h3><p data-type="text">Vos fichiers, vos carnets, ce qui vous fait perdre du temps.</p></li>
+        <li class="node" data-node><h3 data-type="title">On choisit l’essentiel</h3><p data-type="text">Je vous envoie un devis qui décrit ce que je vais créer, le prix et le délai. Rien ne commence sans votre accord.</p></li>
+        <li class="node" data-node><h3 data-type="title">Vous essayez tôt</h3><p data-type="text">Je vous montre une première version, puis je l’ajuste avec vos retours.</p></li>
+        <li class="node" data-node><h3 data-type="title">Je vous livre l’outil</h3><p data-type="text">Vous pouvez l’utiliser, puis le faire évoluer si votre activité change.</p></li>
+      </ol>
+    </section>
+
+    <!-- 5. Prix et délais : jamais animés, jamais repliés -->
+    <section class="price split">
+      <h2>Prix et délais</h2>
+      <dl>
+        <div class="amount"><dt>Prix</dt><dd><strong>À partir de 1&nbsp;500&nbsp;€</strong> Le prix est fixe et inscrit dans le devis. TVA non applicable.</dd></div>
+        <div><dt>Paiement</dt><dd>30&nbsp;% à la commande, le reste à la livraison.</dd></div>
+        <div><dt>Délai</dt><dd>Environ 1&nbsp;mois pour un petit outil, 2&nbsp;mois pour un outil plus complet. Le délai de votre projet est fixé dans le devis.</dd></div>
+        <div><dt>Rythme</dt><dd>Je travaille sur votre projet 10 à 15&nbsp;heures par semaine, le soir et le week-end. Je ne prends qu’un seul projet à la fois.</dd></div>
+      </dl>
+    </section>
+
+    <!-- 6. Vos questions : autant que nécessaire -->
+    <section class="questions split">
+      <h2 data-type="title">Vos questions</h2>
+      <div>
+        <details><summary><h3>Le prix <span class="nowrap">peut-il</span> augmenter en cours de route&nbsp;?</h3></summary><div class="answer"><p>Non. Le devis décrit ce qui est compris, et ce prix ne bouge pas. Si vous voulez ajouter quelque chose, je vous envoie un nouveau devis. Vous restez libre de l’accepter ou non.</p></div></details>
+        <details><summary><h3>Pourquoi ne pas prendre un logiciel tout fait&nbsp;?</h3></summary><div class="answer"><p>S’il répond à votre besoin, prenez-le&nbsp;: il vous coûtera sans doute moins cher. Le sur-mesure devient utile quand vous devez changer votre façon de travailler pour suivre le logiciel, ou garder un fichier Excel à côté.</p></div></details>
+        <details><summary><h3>Mon projet est plus grand. Est-ce possible&nbsp;?</h3></summary><div class="answer"><p>Oui. On le découpe en étapes. Chaque étape a son devis et vous donne une version utilisable. Vous décidez ensuite si vous continuez.</p></div></details>
+        <details><summary><h3>Je ne m’y connais pas en informatique. Est-ce un problème&nbsp;?</h3></summary><div class="answer"><p>Non. Parlez-moi de votre travail avec vos mots. Avant de développer, j’ai été électricien dans le bâtiment pendant 7&nbsp;ans&nbsp;: je sais qu’un outil doit être simple sur le terrain.</p></div></details>
+        <details><summary><h3>Quand <span class="nowrap">pouvez-vous</span> commencer&nbsp;?</h3></summary><div class="answer"><p>La date de démarrage est fixée dans le devis, avec le délai. Je mène un seul projet à la fois&nbsp;: si un autre est en cours, le vôtre commence après.</p></div></details>
+        <details><summary><h3>Que se <span class="nowrap">passe-t-il</span> après la livraison&nbsp;?</h3></summary><div class="answer"><p>L’hébergement, c’est-à-dire le service qui garde votre outil en ligne, est à votre nom et payé par vous&nbsp;: je m’occupe de l’installation. Le code vous appartient une fois tout payé.</p><p>Si un défaut apparaît dans les 3&nbsp;mois qui suivent la livraison, je le corrige gratuitement. Les nouveautés font l’objet d’un devis.</p></div></details>
+      </div>
+    </section>
+
+    <!-- 7. Contact -->
+    <section class="contact" id="contact">
+      <h2 data-type="title">Qu’est-ce qui vous fait perdre du temps aujourd’hui&nbsp;?</h2>
+      <p data-type="text">Racontez-le-moi en quelques lignes, même si rien n’est encore précis.</p>
+      <div class="actions">
+        <a class="button main" href="mailto:contact@antonyhuart.fr?subject=Outil%20m%C3%A9tier%20sur%20mesure">Parlons-en</a>
+        <a class="email" href="mailto:contact@antonyhuart.fr?subject=Outil%20m%C3%A9tier%20sur%20mesure">contact@antonyhuart.fr</a>
+      </div>
+      <svg class="end" viewBox="0 0 80 80" aria-hidden="true"><circle class="glow" cx="40" cy="40" r="74"/><circle class="lamp" cx="40" cy="40" r="38"/><path d="M13 13l54 54M67 13L13 67"/></svg>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="page">
+  <p>Antony Huart, développeur Symfony à Tours</p>
+  <ul>
+    <li><a href="mailto:contact@antonyhuart.fr">contact@antonyhuart.fr</a></li>
+    <li><a href="https://github.com/Antony35">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/antony-huart">LinkedIn</a></li>
+  </ul>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>
