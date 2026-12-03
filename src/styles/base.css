@@ -93,9 +93,18 @@ svg {
 	margin-inline: auto;
 }
 
-/* Texts being typed (typing.ts): first hidden whole, then only their end. */
-[data-typing] [data-type] {
+/*
+ * Texts being typed (typing.ts): first hidden whole, then only their end.
+ * On a phone, only the main title and the text below it are typed.
+ */
+[data-typing] :is(h1, h1 + p)[data-type] {
 	-webkit-text-fill-color: transparent;
+}
+
+@media (width >= 52rem) {
+	[data-typing] [data-type] {
+		-webkit-text-fill-color: transparent;
+	}
 }
 
 ::highlight(to-type) {

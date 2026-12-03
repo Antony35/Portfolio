@@ -95,3 +95,25 @@ for (const width of [360, 1280]) {
 		}
 	});
 }
+
+for (const colorScheme of ["light", "dark"] as const) {
+	test(`makes the links of the services stand out in ${colorScheme}`, async ({
+		page,
+	}) => {
+		await page.emulateMedia({ colorScheme });
+		await page.goto("/");
+		const background = (name: string) =>
+			page
+				.getByRole("link", { name })
+				.evaluateAll((links) =>
+					links.map((link) => getComputedStyle(link).backgroundColor),
+				);
+		const [orange] = await background("Parlons-en");
+		expect(await background("Voir le déroulement et les prix")).toEqual([
+			orange,
+			orange,
+			orange,
+		]);
+		expect(await background("Voir les projets")).not.toContain(orange);
+	});
+}

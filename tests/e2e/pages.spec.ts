@@ -50,3 +50,20 @@ for (const path of PAGES) {
 		});
 	});
 }
+
+for (const path of ["/", "/services/outil-metier-sur-mesure/"]) {
+	for (const { screen, width, lead, text } of [
+		{ screen: "a phone", width: 390, lead: "17px", text: "16px" },
+		{ screen: "a computer", width: 1280, lead: "19px", text: "17px" },
+	]) {
+		test(`sizes the texts of ${path} for ${screen}`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 800 });
+			await page.goto(path);
+			await expect(page.locator("h1 + p")).toHaveCSS("font-size", lead);
+			await expect(page.locator("#contact h2 + p")).toHaveCSS(
+				"font-size",
+				text,
+			);
+		});
+	}
+}

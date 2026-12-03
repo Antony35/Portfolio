@@ -50,6 +50,14 @@
 	--duration-theme: 0.5s;
 }
 
+/* On a phone, the texts are a little smaller. The titles keep their size. */
+@media (width < 52rem) {
+	:root {
+		--size-text: 1rem;
+		--size-lead: 1.0625rem;
+	}
+}
+
 :root[data-theme="dark"] {
 	color-scheme: dark;
 }
