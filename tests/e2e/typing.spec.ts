@@ -12,7 +12,7 @@ test.describe("when animations are allowed", () => {
 	}) => {
 		await page.goto("/");
 		await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-			/^Développeur Symfony à Tours\..*sur mobile\.$/,
+			/^Développeur Symfony à Tours\..*votre métier\.$/,
 		);
 		const atFirst = await leftToType(page);
 		expect(atFirst).toBeGreaterThan(0);

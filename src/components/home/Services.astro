@@ -16,7 +16,8 @@ const visuals: Record<string, typeof Ticket> = {
 };
 ---
 
-<section id="services" aria-label="Services">
+<section id="services">
+	<h2 data-type="title">Mes services</h2>
 	{
 		services.map(({ id, data }) => {
 			const Visual = visuals[id];
@@ -24,7 +25,7 @@ const visuals: Record<string, typeof Ticket> = {
 				<article>
 					<div class="text">
 						<Node>
-							<h2 data-type="title">{data.title}</h2>
+							<h3 data-type="title">{data.title}</h3>
 							<p data-type="text">{data.summary}</p>
 						</Node>
 					</div>
@@ -37,9 +38,11 @@ const visuals: Record<string, typeof Ticket> = {
 
 <style>
 	section {
-		display: grid;
-		gap: clamp(5rem, 22vh, 12rem);
-		padding: 12rem 0 12rem var(--wire-gutter);
+		padding: 8rem 0 12rem var(--wire-gutter);
+	}
+
+	h2 {
+		margin-bottom: clamp(2.5rem, 8vh, 5rem);
 	}
 
 	article {
@@ -49,14 +52,20 @@ const visuals: Record<string, typeof Ticket> = {
 		gap: clamp(2rem, 6vw, 6rem);
 	}
 
+	article + article {
+		margin-top: clamp(5rem, 22vh, 12rem);
+	}
+
 	/* The text stops while its drawing plays next to it. */
 	.text {
 		position: sticky;
 		top: 30vh;
 	}
 
-	h2 {
+	/* Larger than the names of the projects: the services are what is for sale. */
+	h3 {
 		max-width: 16ch;
+		font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.4rem);
 	}
 
 	p {

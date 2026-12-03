@@ -130,12 +130,12 @@ Point à mieux calibrer que dans la maquette.
 | `404` | Retour vers l'accueil et les services |
 
 - **Menu :** Services, Projets, CV, Contact. « Contact » reste visible en mobile ; les autres liens sont dans un menu dépliable.
-- **Deux technologies, Symfony et Flutter :** Symfony reste la compétence principale. Flutter apparaît dans l'offre « outil métier », avec Cadence comme preuve. Pas de quatrième offre « application mobile ». Le titre de l'accueil parle du web et du mobile dès le lancement ; base de travail : « Développeur Symfony à Tours. Je construis des outils métier, sur le web et sur mobile. »
+- **Deux technologies, Symfony et Flutter :** Symfony reste la compétence principale. Flutter apparaît dans l'offre « outil métier », avec Cadence comme preuve. Pas de quatrième offre « application mobile ». Le titre de l'accueil parle du web et du mobile dès le lancement : « Développeur Symfony à Tours. Des applications web et mobiles pensées pour votre métier. »
 - **Les technologies, sans mur de logos :** aucune liste sur l'accueil ; une ligne précise sur la page agences ; celles du projet, avec la raison d'un choix, sur chaque page projet ; la liste complète sur le CV.
 - **Projets évolutifs :** chaque projet est un fichier de contenu. Les refontes prévues de Cadence (visuel, fonctionnalités) et de Dimanche Batch (passage de React Native à Flutter) mettront leur page à jour sans toucher au code, et le lancement ne les attend pas.
 - **CV :** il dit « Ouvert à un CDI à partir de l'été 2027 », seule page à en parler. L'alternance y est indiquée telle quelle, comme dans le parcours de l'accueil. Aucun référent nommé.
 - **PDF :** généré depuis la page `/cv/`, pour n'avoir qu'un texte à tenir à jour.
-- **Disponibilité :** « Missions à partir de janvier 2027, à distance. Joignable le vendredi après-midi, en soirée et le week-end. »
+- **Disponibilité :** missions à distance, échanges le vendredi après-midi, en soirée ou le week-end. Aucune date de début sur le site : elle serait vite périmée.
 - **Textes :** écrits ensemble, page par page, dans la PR de chaque page. Ton direct, à la première personne, avec des faits vérifiables.
 - **Pas encore de client :** les textes décrivent ce que je propose (« je prends en charge »), jamais une habitude (« j'aide les agences »). Les projets sont présentés comme personnels.
 - **Appel à l'action :** l'accroche de l'accueil pose deux questions, une pour les agences et une pour les entreprises. Le bouton « Parlons-en » y répond et mène à la section contact, dont le titre est « Vous avez l'idée ? Je la développe. »
