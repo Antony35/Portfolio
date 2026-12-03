@@ -1,0 +1,17 @@
+---
+/* A window that goes on below the panel, with the orange halo around it. */
+---
+
+<div class="frame"><slot /></div>
+
+<style>
+	.frame {
+		position: absolute;
+		inset: 12cqh 8cqi 0;
+		padding: clamp(0.9rem, 4cqi, 1.75rem);
+		border-radius: 20px 20px 0 0;
+		background: var(--color-surface);
+		box-shadow: var(--halo);
+		transition: background-color var(--duration-theme);
+	}
+</style>

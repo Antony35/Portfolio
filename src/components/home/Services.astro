@@ -1,22 +1,37 @@
 ---
 import { getCollection } from "astro:content";
 import Node from "./Node.astro";
+import Migration from "./visuals/Migration.astro";
+import OneTool from "./visuals/OneTool.astro";
+import Ticket from "./visuals/Ticket.astro";
 
 const services = (await getCollection("services")).sort(
 	(a, b) => a.data.order - b.data.order,
 );
+/** By the name of the file of each service. */
+const visuals: Record<string, typeof Ticket> = {
+	"renfort-symfony-agence": Ticket,
+	"outil-metier-sur-mesure": OneTool,
+	"maintenance-migration-symfony": Migration,
+};
 ---
 
 <section id="services" aria-label="Services">
 	{
-		services.map(({ data }) => (
-			<article>
-				<Node>
-					<h2 data-type="title">{data.title}</h2>
-					<p data-type="text">{data.summary}</p>
-				</Node>
-			</article>
-		))
+		services.map(({ id, data }) => {
+			const Visual = visuals[id];
+			return (
+				<article>
+					<div class="text">
+						<Node>
+							<h2 data-type="title">{data.title}</h2>
+							<p data-type="text">{data.summary}</p>
+						</Node>
+					</div>
+					{Visual && <Visual />}
+				</article>
+			);
+		})
 	}
 </section>
 
@@ -25,6 +40,19 @@ const services = (await getCollection("services")).sort(
 		display: grid;
 		gap: clamp(5rem, 22vh, 12rem);
 		padding: 12rem 0 12rem var(--wire-gutter);
+	}
+
+	article {
+		display: grid;
+		grid-template-columns: 1fr 1.15fr;
+		align-items: start;
+		gap: clamp(2rem, 6vw, 6rem);
+	}
+
+	/* The text stops while its drawing plays next to it. */
+	.text {
+		position: sticky;
+		top: 30vh;
 	}
 
 	h2 {
@@ -39,6 +67,14 @@ const services = (await getCollection("services")).sort(
 	@media (width < 52rem) {
 		section {
 			padding-block: 5rem;
+		}
+
+		article {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.text {
+			position: static;
 		}
 	}
 </style>

@@ -1,0 +1,125 @@
+---
+/* A ticket goes from "À faire" to "Livré", in the board of a busy team. */
+import Frame from "./Frame.astro";
+import Visual from "./Visual.astro";
+
+const columns = [
+	{ name: "À faire", ticket: "Filtrer les clients", assignee: "Léa" },
+	{ name: "En cours", ticket: "Relances par email", assignee: "Karim" },
+	{ name: "Livré", ticket: "Droits d’accès par rôle", assignee: "Inès" },
+];
+---
+
+<Visual>
+	<Frame>
+		<div class="board">
+			{
+				columns.map(({ name, ticket, assignee }, index) => (
+					<div class="column">
+						<strong>{name}</strong>
+						<div class="ticket">
+							{ticket}
+							<small>{assignee}</small>
+						</div>
+						{index === 0 && (
+							<div class="ticket mine">
+								Export PDF des devis
+								<small>
+									Antony<span>, testé</span>
+								</small>
+							</div>
+						)}
+					</div>
+				))
+			}
+		</div>
+	</Frame>
+</Visual>
+
+<style>
+	.board {
+		--gap: 0.6rem;
+		--padding: 0.5rem;
+		/* Two moves, with a stop in "En cours" between them. */
+		--column: calc(
+			clamp(0, (var(--progress) - 0.1) / 0.3, 1) +
+			clamp(0, (var(--progress) - 0.6) / 0.3, 1)
+		);
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--gap);
+		height: 100%;
+		font-size: var(--size-small);
+	}
+
+	.column {
+		display: grid;
+		grid-template-rows: auto 7.5rem 7.5rem;
+		align-content: start;
+		gap: 0.5rem;
+		padding: var(--padding);
+		border-radius: 12px;
+		background: color-mix(in srgb, var(--color-line) 45%, transparent);
+	}
+
+	strong {
+		padding: 0.25rem;
+		font-weight: 500;
+	}
+
+	.ticket {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 0.7rem;
+		border-radius: 10px;
+		background: var(--color-background);
+		line-height: 1.3;
+	}
+
+	.mine {
+		z-index: 1;
+		background: var(--color-orange);
+		color: var(--color-on-orange);
+		translate: calc(var(--column) * (100% + 2 * var(--padding) + var(--gap)));
+	}
+
+	small {
+		font-size: 0.875em;
+	}
+
+	span {
+		opacity: clamp(0, (var(--progress) - 0.9) * 10, 1);
+	}
+
+	/* Too narrow for three columns: they become rows, and the ticket goes down. */
+	@container (width < 30rem) {
+		.board {
+			--padding: 0.35rem;
+			--row: 7.8rem;
+			grid-template-columns: 1fr;
+			grid-auto-rows: var(--row);
+			font-size: 0.75rem;
+		}
+
+		.column {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: auto 1fr;
+			align-content: stretch;
+			gap: 0.25rem 0.5rem;
+		}
+
+		strong {
+			grid-column: 1 / -1;
+			padding-block: 0;
+		}
+
+		.ticket {
+			padding: 0.4rem;
+		}
+
+		.mine {
+			translate: 0 calc(var(--column) * (var(--row) + var(--gap)));
+		}
+	}
+</style>

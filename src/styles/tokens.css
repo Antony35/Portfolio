@@ -18,6 +18,9 @@
 	--color-orange: light-dark(#f69b5f, #ffa265);
 	--color-on-orange: #1f2028;
 
+	/* Around the drawings of the services: softer on the light sand. */
+	--color-halo: light-dark(#f69b5f99, #ffa26573);
+
 	/* The circuit: orange once lit, grey where the current does not go. */
 	--color-wire-live: light-dark(var(--color-orange), #a9acb8);
 	--color-wire-off: light-dark(#bcc3cf, #4b5362);

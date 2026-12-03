@@ -130,4 +130,11 @@ import ThemeToggle from "./ThemeToggle.astro";
 			font-size: var(--size-lead);
 		}
 	}
+
+	/* The smallest phones: the name would touch the menu. */
+	@media (width < 22.5rem) {
+		.name {
+			font-size: 1rem;
+		}
+	}
 </style>

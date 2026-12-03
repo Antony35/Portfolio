@@ -1,0 +1,36 @@
+---
+/*
+ * The panel behind each drawing of a service. visuals.ts moves --progress from
+ * 0 to 1 with the scroll. Hidden from screen readers: the text next to it
+ * already says everything.
+ */
+---
+
+<div class="visual" data-visual aria-hidden="true"><slot /></div>
+
+<script>
+	import "../../../scripts/visuals";
+</script>
+
+<style>
+	.visual {
+		--progress: 1;
+		--halo: 0 0 4.5rem 0.75rem var(--color-halo);
+		container-type: size;
+		position: relative;
+		height: clamp(30rem, 78vh, 42rem);
+		overflow: hidden;
+		border-radius: 32px;
+		background: var(--color-sand);
+		color: var(--color-title);
+		line-height: 1.4;
+		transition: background-color var(--duration-theme);
+	}
+
+	@media (width < 52rem) {
+		.visual {
+			height: 30rem;
+			border-radius: 24px;
+		}
+	}
+</style>
