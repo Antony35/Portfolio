@@ -4,7 +4,11 @@
  * in the page for search engines and screen readers: the CSS Custom Highlight API
  * only hides the part still to come.
  */
-const CHARACTERS_PER_SECOND = { title: 70, text: 120 };
+/** A little faster once the visitor has seen the home page. */
+const CHARACTERS_PER_SECOND =
+	location.pathname === "/"
+		? { title: 70, text: 120 }
+		: { title: 80, text: 140 };
 
 const root = document.documentElement;
 

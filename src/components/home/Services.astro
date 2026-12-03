@@ -1,19 +1,12 @@
 ---
 import { getCollection } from "astro:content";
+import Button from "../Button.astro";
 import Node from "./Node.astro";
-import Migration from "./visuals/Migration.astro";
-import OneTool from "./visuals/OneTool.astro";
-import Ticket from "./visuals/Ticket.astro";
+import { visuals } from "./visuals";
 
 const services = (await getCollection("services")).sort(
 	(a, b) => a.data.order - b.data.order,
 );
-/** By the name of the file of each service. */
-const visuals: Record<string, typeof Ticket> = {
-	"renfort-symfony-agence": Ticket,
-	"outil-metier-sur-mesure": OneTool,
-	"maintenance-migration-symfony": Migration,
-};
 ---
 
 <section id="services">
@@ -27,6 +20,12 @@ const visuals: Record<string, typeof Ticket> = {
 						<Node>
 							<h3 data-type="title">{data.title}</h3>
 							<p data-type="text">{data.summary}</p>
+							<div>
+								<Button href={`/services/${id}/`} variant="quiet">
+									Voir le déroulement et les prix
+									<span class="for-screen-readers">: {data.title}</span>
+								</Button>
+							</div>
 						</Node>
 					</div>
 					{Visual && <Visual />}
@@ -71,6 +70,16 @@ const visuals: Record<string, typeof Ticket> = {
 	p {
 		max-width: 44ch;
 		font-size: var(--size-lead);
+	}
+
+	/* The three links look the same: their service tells them apart when heard. */
+	.for-screen-readers {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 
 	@media (width < 52rem) {

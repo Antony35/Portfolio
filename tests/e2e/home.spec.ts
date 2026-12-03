@@ -43,3 +43,55 @@ test("fills each project frame with its screenshots", async ({ page }) => {
 		}
 	}
 });
+
+test("presents each service with its drawing and a link to its page", async ({
+	page,
+}) => {
+	await page.goto("/");
+	const articles = page.locator("#services article");
+	await expect(articles.getByRole("heading", { level: 3 })).toHaveText([
+		"Outils métier sur mesure",
+		"Renfort Symfony pour agences",
+		"Maintenance et migration",
+	]);
+	await expect(articles.locator("[data-visual]")).toContainText([
+		"Interventions",
+		"Export PDF",
+		"TaskController.php",
+	]);
+	// The three links look the same: a screen reader also gives their service.
+	for (const [service, path] of [
+		["Outils métier sur mesure", "/services/outil-metier-sur-mesure/"],
+		["Renfort Symfony pour agences", "/services/renfort-symfony-agence/"],
+		["Maintenance et migration", "/services/maintenance-migration-symfony/"],
+	] as const) {
+		await expect(
+			articles.getByRole("link", {
+				name: `Voir le déroulement et les prix : ${service}`,
+				exact: true,
+			}),
+		).toHaveAttribute("href", path);
+	}
+});
+
+for (const width of [360, 1280]) {
+	test(`keeps the text of each service clear of its drawing at ${width} px`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width, height: 720 });
+		await page.goto("/");
+		for (const article of await page.locator("#services article").all()) {
+			const text = await article.locator(".text").boundingBox();
+			const drawing = await article.locator("[data-visual]").boundingBox();
+			const link = await article.getByRole("link").boundingBox();
+			if (!text || !drawing || !link) throw new Error("nothing is laid out");
+			expect(link.height).toBeGreaterThanOrEqual(44);
+			// Beside it on a large screen, above it on a phone.
+			if (width > 832) {
+				expect(text.x + text.width).toBeLessThanOrEqual(drawing.x);
+				// The text stops at 30 % of the screen: its link must still show.
+				expect(720 * 0.3 + text.height).toBeLessThanOrEqual(720);
+			} else expect(text.y + text.height).toBeLessThanOrEqual(drawing.y);
+		}
+	});
+}

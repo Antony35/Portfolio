@@ -1,0 +1,512 @@
+---
+import { Picture } from "astro:assets";
+import { getCollection } from "astro:content";
+import Button from "../../components/Button.astro";
+import Node from "../../components/home/Node.astro";
+import { visuals } from "../../components/home/visuals";
+import Wire from "../../components/home/Wire.astro";
+import Lamp from "../../components/Lamp.astro";
+import Portrait from "../../components/Portrait.astro";
+import { contact } from "../../data/site";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+	const services = await getCollection("services");
+	return services.map(({ id, data: { page } }) => ({
+		params: { service: id },
+		props: { page },
+	}));
+}
+
+const { page } = Astro.props;
+const { tasksNote } = page;
+const { screenshots } = page.example;
+const Visual = visuals[Astro.params.service];
+const email = `mailto:${contact.email}?subject=${encodeURIComponent(page.contact.emailSubject)}`;
+/** "passe-t-il" must not be cut at the end of a line. */
+const splitHyphenated = (text: string) => text.split(/(\S+-\S+)/);
+---
+
+<Layout title={page.seoTitle} description={page.seoDescription}>
+	<div class="service page">
+		<section class="promise split">
+			<div class="pitch">
+				<h1 data-type="title">{page.heading}</h1>
+				<p data-type="text">{page.intro}</p>
+				<Button href="#contact">Parlons-en</Button>
+			</div>
+			<div class="drawing" data-plays-once>{Visual && <Visual />}</div>
+		</section>
+
+		<section class="split">
+			<h2 data-type="title">Ce que je prends en charge</h2>
+			<div>
+				<ul class="tasks" role="list">
+					{
+						page.tasks.map((task) => (
+							<li>
+								{"title" in task ? (
+									<>
+										<h3 data-type="title">{task.title}</h3>
+										<p data-type="text">{task.text}</p>
+									</>
+								) : (
+									<p data-type="text">
+										<b>{task.start}</b> {task.text}
+									</p>
+								)}
+							</li>
+						))
+					}
+				</ul>
+				{
+					tasksNote && (
+						<p class="note" data-type="text">
+							{tasksNote.text}
+							{tasksNote.link && (
+								<>
+									{" "}
+									<a href={tasksNote.link.href}>{tasksNote.link.label}</a>.
+								</>
+							)}
+						</p>
+					)
+				}
+			</div>
+		</section>
+
+		<section class="example split">
+			<div class="text">
+				<h2 data-type="title">Un exemple réel</h2>
+				{page.example.paragraphs.map((text) => <p data-type="text">{text}</p>)}
+			</div>
+			{
+				screenshots ? (
+					<figure>
+						<div class="phones">
+							{screenshots.images.map(({ image, alt }) => (
+								<Picture
+									src={image}
+									alt={alt}
+									formats={["avif", "webp"]}
+									quality={80}
+									widths={[220, 350, 540]}
+									sizes="(width < 36rem) 40vw, 270px"
+									loading="eager"
+									fetchpriority="low"
+								/>
+							))}
+						</div>
+						<figcaption>{screenshots.caption}</figcaption>
+					</figure>
+				) : (
+					<Portrait />
+				)
+			}
+		</section>
+
+		<div class="wired" data-wire="service">
+			<section class="steps">
+				<h2 data-type="title">Comment ça se passe</h2>
+				<ol role="list">
+					{
+						page.steps.map(({ title, text }) => (
+							<li>
+								<Node>
+									<h3 data-type="title">{title}</h3>
+									<p data-type="text">{text}</p>
+								</Node>
+							</li>
+						))
+					}
+				</ol>
+			</section>
+
+			{/* Never typed nor folded: visitors come here for a precise answer. */}
+			<section class="prices split">
+				<h2>Prix et délais</h2>
+				<dl>
+					{
+						page.prices.map(({ label, amount, text }) => (
+							<div class:list={{ main: amount }}>
+								<dt>{label}</dt>
+								<dd>
+									{amount && <strong>{amount}</strong>} {text}
+								</dd>
+							</div>
+						))
+					}
+				</dl>
+			</section>
+
+			<section class="questions split">
+				<h2 data-type="title">Vos questions</h2>
+				<div>
+					{
+						page.questions.map(({ question, answer }) => (
+							<details>
+								<summary>
+									<h3>
+										{splitHyphenated(question).map((part, index) =>
+											index % 2 ? <span>{part}</span> : part,
+										)}
+									</h3>
+								</summary>
+								<div class="answer">
+									{answer.map((text) => <p>{text}</p>)}
+								</div>
+							</details>
+						))
+					}
+				</div>
+			</section>
+
+			<section class="contact" id="contact">
+				<h2 data-type="title">
+					{
+						splitHyphenated(page.contact.title).map((part, index) =>
+							index % 2 ? <span>{part}</span> : part,
+						)
+					}
+				</h2>
+				<p data-type="text">{page.contact.text}</p>
+				<div class="actions">
+					<Button href={email}>Parlons-en</Button>
+					{/* For those without an email program. */}
+					<a class="email" href={email}>{contact.email}</a>
+				</div>
+				<Lamp />
+			</section>
+		</div>
+	</div>
+	<Wire />
+</Layout>
+
+<style>
+	.service {
+		/* Titles on the left, content on the right: the same axis all along. */
+		--columns: minmax(0, 1fr) minmax(0, 1.15fr);
+		--column-gap: clamp(2rem, 6vw, 6rem);
+		--section-gap: clamp(4.5rem, 14vh, 8rem);
+		display: grid;
+		gap: var(--section-gap);
+	}
+
+	.split {
+		display: grid;
+		grid-template-columns: var(--columns);
+		gap: 2rem var(--column-gap);
+		align-items: start;
+	}
+
+	ul,
+	ol {
+		padding: 0;
+		list-style: none;
+	}
+
+	/* The promise */
+	.promise {
+		align-items: center;
+		padding-top: clamp(1rem, 3vh, 2.5rem);
+	}
+
+	.pitch {
+		display: grid;
+		justify-items: start;
+		gap: 1.5rem;
+	}
+
+	h1 {
+		font-size: clamp(2rem, 1rem + 2.9vw, 3.6rem);
+	}
+
+	.pitch p {
+		max-width: 46ch;
+		font-size: var(--size-lead);
+	}
+
+	/* Set before visuals.ts runs: the drawing must not show its end first. */
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html[data-theme]) .drawing :global([data-visual]) {
+			--progress: 0;
+		}
+	}
+
+	/* What I take care of */
+	.tasks li {
+		display: grid;
+		gap: 0.6rem;
+		padding-block: 1.75rem;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.tasks li:first-child {
+		padding-top: 0.4rem;
+		border-top: 0;
+	}
+
+	b {
+		color: var(--color-title);
+		font-weight: 500;
+	}
+
+	/* Above the note. */
+	.tasks:not(:last-child) {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.note {
+		padding-top: 1.75rem;
+	}
+
+	/* Room for a finger, without moving the lines apart. */
+	.note a {
+		padding-block: 0.75rem;
+		color: var(--color-title);
+	}
+
+	/* A real example */
+	.example {
+		align-items: center;
+	}
+
+	.example .text {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	figure {
+		display: grid;
+		gap: 1.25rem;
+		padding: clamp(1.5rem, 4vw, 3rem) 1.25rem;
+		border-radius: 32px;
+		background: var(--color-sand);
+		color: var(--color-on-sand);
+		transition:
+			background-color var(--duration-theme),
+			color var(--duration-theme);
+	}
+
+	.phones {
+		display: flex;
+		justify-content: center;
+		gap: clamp(1rem, 3vw, 2rem);
+	}
+
+	.phones :global(picture) {
+		width: min(13.5rem, 50% - 0.5rem);
+	}
+
+	.phones :global(img) {
+		width: 100%;
+		border-radius: 18px;
+	}
+
+	figcaption {
+		font-size: var(--size-small);
+		text-align: center;
+	}
+
+	/* From the first step to the contact: the part along the wire */
+	.wired {
+		display: grid;
+		gap: var(--section-gap);
+		padding-left: var(--wire-gutter);
+	}
+
+	.steps h2 {
+		margin-bottom: clamp(2rem, 6vh, 3.5rem);
+	}
+
+	.steps ol {
+		display: grid;
+		gap: clamp(2.25rem, 7vh, 4rem);
+	}
+
+	.steps :global(.node) {
+		grid-template-columns: var(--columns);
+		gap: 0.75rem var(--column-gap);
+	}
+
+	/* Prices and delays */
+	.prices {
+		padding: clamp(1.5rem, 4.5vw, 3.5rem);
+		border-radius: 32px;
+		background: var(--color-surface);
+		transition: background-color var(--duration-theme);
+	}
+
+	dl {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	dl > div {
+		display: grid;
+		grid-template-columns: 6.5rem minmax(0, 1fr);
+		gap: 0.25rem 1.5rem;
+	}
+
+	dl > div + div {
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--color-line);
+	}
+
+	dt {
+		color: var(--color-title);
+		font-weight: 500;
+	}
+
+	dd {
+		max-width: 48ch;
+	}
+
+	dl > .main {
+		grid-template-columns: 1fr;
+	}
+
+	strong {
+		display: block;
+		margin-bottom: 0.6rem;
+		color: var(--color-title);
+		font-family: var(--font-title);
+		font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+		font-weight: 500;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+		word-spacing: 0.08em;
+		text-wrap: balance;
+	}
+
+	/* Questions */
+	details {
+		border-top: 1px solid var(--color-line);
+	}
+
+	details:last-child {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.25rem;
+		min-height: 2.75rem;
+		padding-block: 1.1rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	/* Safari ignores list-style here. */
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary h3 {
+		font-size: 1.25rem;
+		letter-spacing: -0.01em;
+	}
+
+	summary span,
+	.contact span {
+		white-space: nowrap;
+	}
+
+	summary:hover h3 {
+		text-decoration: underline 1.5px;
+		text-underline-offset: 0.25em;
+	}
+
+	/* A plus, which becomes a minus. */
+	summary::after {
+		content: "";
+		flex: none;
+		width: 1rem;
+		height: 1rem;
+		background:
+			linear-gradient(var(--color-title) 0 0) center / 100% 2px no-repeat,
+			linear-gradient(var(--color-title) 0 0) center / 2px 100% no-repeat;
+	}
+
+	[open] summary::after {
+		background-size:
+			100% 2px,
+			2px 0;
+	}
+
+	.answer {
+		display: grid;
+		gap: 1rem;
+		padding: 0 2.25rem 1.6rem 0;
+	}
+
+	/* Contact */
+	.contact {
+		display: grid;
+		gap: 1.25rem;
+		scroll-margin-top: 1rem;
+	}
+
+	.contact h2 {
+		max-width: 18ch;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1.5rem;
+		margin-top: 0.5rem;
+	}
+
+	.email {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		color: var(--color-title);
+	}
+
+	@media (width < 52rem) {
+		.split,
+		.steps :global(.node) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		/* The button must fit the first screen of a phone. */
+		.promise {
+			gap: 2.5rem;
+			padding-top: 0.5rem;
+		}
+
+		.pitch {
+			gap: 1.1rem;
+		}
+
+		.pitch p {
+			font-size: var(--size-text);
+			line-height: 1.55;
+		}
+
+		figure,
+		.prices {
+			border-radius: 24px;
+		}
+	}
+
+	@media (width < 30rem) {
+		dl > div {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	/* Without JavaScript there is no wire: the text takes the whole width. */
+	:global(html:not([data-theme])) .wired {
+		padding-left: 0;
+	}
+
+	:global(html:not([data-theme])) .contact :global([data-wire="end"]) {
+		display: none;
+	}
+</style>

@@ -1,0 +1,383 @@
+/*
+ * Ce qui est nouveau : la mise en page d'une page de service.
+ * Couleurs, tailles et marges viennent de src/styles/tokens.css.
+ */
+:root {
+  --astro-font-title: "Space Grotesk", sans-serif;
+  --astro-font-text: Inter, sans-serif;
+}
+
+.skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  padding: 0.75rem 1.25rem;
+  border-radius: 99px;
+  background: var(--color-orange);
+  color: var(--color-on-orange);
+  font-weight: 500;
+  translate: 0 -200%;
+}
+
+.skip:focus {
+  translate: none;
+}
+
+/* La rubrique en cours, dans le menu. */
+header [aria-current] {
+  color: var(--color-title);
+  text-decoration: underline 2px;
+}
+
+.service {
+  /* Titres à gauche, contenu à droite : le même axe sur toute la page. */
+  --columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  --column-gap: clamp(2rem, 6vw, 6rem);
+  --section-gap: clamp(4.5rem, 14vh, 8rem);
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.service h3 {
+  font-size: var(--size-title-3);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: var(--columns);
+  gap: 2rem var(--column-gap);
+  align-items: start;
+}
+
+/* 1. Promesse */
+.promise {
+  align-items: center;
+  padding-top: clamp(1rem, 3vh, 2.5rem);
+}
+
+.pitch {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.pitch h1 {
+  font-size: clamp(2rem, 1rem + 2.9vw, 3.6rem);
+}
+
+.pitch p {
+  max-width: 46ch;
+  font-size: var(--size-lead);
+}
+
+/* 2. Ce que je prends en charge, et 6. Vos questions */
+.rows {
+  padding: 0;
+  list-style: none;
+}
+
+.rows > li {
+  display: grid;
+  gap: 0.6rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.rows > li:first-child {
+  padding-top: 0.4rem;
+  border-top: 0;
+}
+
+/* 3. Un exemple réel */
+.example {
+  align-items: center;
+}
+
+.example .text {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.phones {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.5rem, 4vw, 3rem) 1.25rem;
+  border-radius: 32px;
+  background: var(--color-sand);
+  transition: background-color var(--duration-theme);
+}
+
+.phones img {
+  width: min(13.5rem, 50% - 0.5rem);
+  border-radius: 18px;
+}
+
+/* 4 à 7 : la partie reliée par le fil */
+.wired {
+  position: relative;
+  display: grid;
+  gap: var(--section-gap);
+  padding-left: var(--wire-gutter);
+}
+
+.wire {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wire path {
+  fill: none;
+  stroke: var(--color-wire-off);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke var(--duration-theme);
+}
+
+.wire .lit {
+  stroke: var(--color-wire-live);
+}
+
+/* 4. Le déroulement */
+.steps h2 {
+  margin-bottom: clamp(2rem, 6vh, 3.5rem);
+}
+
+.steps ol {
+  display: grid;
+  gap: clamp(2.25rem, 7vh, 4rem);
+  padding: 0;
+  list-style: none;
+}
+
+.steps .node {
+  grid-template-columns: var(--columns);
+  gap: 0.75rem var(--column-gap);
+}
+
+/* 5. Prix et délais */
+.price {
+  padding: clamp(1.5rem, 4.5vw, 3.5rem);
+  border-radius: 32px;
+  background: var(--color-surface);
+  transition: background-color var(--duration-theme);
+}
+
+.price dl {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.price dl > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+}
+
+.price dl > div + div {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.price dt {
+  color: var(--color-title);
+  font-weight: 500;
+}
+
+.price dd {
+  max-width: 48ch;
+}
+
+/* Le chiffre que le visiteur cherche, sur toute la largeur de la liste. */
+.price .amount {
+  grid-template-columns: 1fr;
+}
+
+.amount strong {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--color-title);
+  font-family: var(--font-title);
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  word-spacing: 0.08em;
+}
+
+/* 6. Vos questions */
+.questions details {
+  border-top: 1px solid var(--color-line);
+}
+
+.questions details:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 2.75rem;
+  padding-block: 1.1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary h3 {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.questions summary:hover h3 {
+  text-decoration: underline 1.5px;
+  text-underline-offset: 0.25em;
+}
+
+/* Un plus, qui devient un moins. */
+.questions summary::after {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(var(--color-title) 0 0) center / 100% 2px no-repeat,
+    linear-gradient(var(--color-title) 0 0) center / 2px 100% no-repeat;
+}
+
+.questions [open] summary::after {
+  background-size:
+    100% 2px,
+    2px 0;
+}
+
+.answer {
+  display: grid;
+  gap: 1rem;
+  padding: 0 2.25rem 1.6rem 0;
+}
+
+/* 7. Contact */
+.contact {
+  display: grid;
+  gap: 1.25rem;
+  scroll-margin-top: 1rem;
+}
+
+.contact h2 {
+  max-width: 18ch;
+}
+
+.contact .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.contact .email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-title);
+}
+
+/* La même lampe que sur l'accueil. */
+.end {
+  width: 5rem;
+  margin-top: 2.5rem;
+  overflow: visible;
+  stroke: var(--color-title);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.end * {
+  transition:
+    fill var(--duration-theme),
+    stroke var(--duration-theme),
+    opacity var(--duration-theme);
+}
+
+.end .lamp {
+  fill: var(--color-background);
+}
+
+.end .glow {
+  fill: var(--color-orange);
+  stroke: none;
+  opacity: 0;
+}
+
+.end[data-lit] .lamp {
+  fill: var(--color-orange);
+}
+
+.end[data-lit] path {
+  stroke: var(--color-on-orange);
+}
+
+.end[data-lit] .glow {
+  opacity: 0.22;
+}
+
+@media (width < 52rem) {
+  .split,
+  .steps .node {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Le bouton doit tenir dans le premier écran d'un téléphone. */
+  .promise {
+    gap: 2.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .pitch {
+    gap: 1.1rem;
+  }
+
+  .pitch p {
+    font-size: var(--size-text);
+    line-height: 1.55;
+  }
+
+  .phones,
+  .price {
+    border-radius: 24px;
+  }
+}
+
+@media (width < 30rem) {
+  .price dl > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sans JavaScript, pas de fil : le texte reprend toute la largeur. */
+html:not([data-theme]) .wired {
+  padding-left: 0;
+}
+
+html:not([data-theme]) .wire,
+html:not([data-theme]) .end {
+  display: none;
+}
+
+/* « passe-t-il » ne se coupe pas en fin de ligne. */
+.nowrap {
+  white-space: nowrap;
+}

@@ -36,7 +36,9 @@ test.describe("when animations are allowed", () => {
 	test("delivers the ticket in the last column", async ({ page }) => {
 		await page.setViewportSize({ width: 1280, height: 800 });
 		await page.goto("/");
-		const visual = page.locator("[data-visual]").first();
+		const visual = page
+			.locator("[data-visual]")
+			.filter({ has: page.locator(".mine") });
 		await scrollMiddleTo(visual, 0.45);
 		await expect
 			.poll(async () => {
