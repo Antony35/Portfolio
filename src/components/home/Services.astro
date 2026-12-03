@@ -21,7 +21,7 @@ const services = (await getCollection("services")).sort(
 							<h3 data-type="title">{data.title}</h3>
 							<p data-type="text">{data.summary}</p>
 							<div>
-								<Button href={`/services/${id}/`} variant="quiet">
+								<Button href={`/services/${id}/`}>
 									Voir le déroulement et les prix
 									<span class="for-screen-readers">: {data.title}</span>
 								</Button>

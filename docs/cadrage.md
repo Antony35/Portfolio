@@ -49,6 +49,12 @@ Pas de vente de sites vitrines.
 
 Le style Circuit, ses couleurs et sa maquette sont conservés. Les espacements, la vitesse d'écriture et la lampe ont été réglés par Antony : ne pas les changer sans son accord.
 
+Sur téléphone, seuls le titre et le texte du haut de page s'écrivent. Tous les autres textes sont affichés directement, sur toutes les pages.
+
+Les textes y sont aussi un peu plus petits que sur ordinateur : 16 px pour les textes courants, 17 px pour les introductions et les résumés. Les titres gardent leur taille.
+
+Sur l'accueil, le bouton de chaque service est orange.
+
 ### Les pages de services
 
 Le même modèle pour les trois, dans cet ordre :

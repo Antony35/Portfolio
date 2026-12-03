@@ -4,6 +4,11 @@
  * in the page for search engines and screen readers: the CSS Custom Highlight API
  * only hides the part still to come.
  */
+/** On a phone, only the main title and the text below it. Same rule in base.css. */
+const TYPED = matchMedia("(width >= 52rem)").matches
+	? "[data-type]"
+	: ":is(h1, h1 + p)[data-type]";
+
 /** A little faster once the visitor has seen the home page. */
 const CHARACTERS_PER_SECOND =
 	location.pathname === "/"
@@ -36,7 +41,7 @@ function start() {
 	CSS.highlights.set("caret", caret);
 
 	const hiddenParts = new Map<Element, Range>();
-	for (const element of document.querySelectorAll("[data-type]")) {
+	for (const element of document.querySelectorAll(TYPED)) {
 		const range = new Range();
 		range.selectNodeContents(element);
 		toType.add(range);
