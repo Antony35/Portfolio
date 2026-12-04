@@ -29,9 +29,11 @@
 					? "dark"
 					: "light";
 
-		// Once per visit, and never for someone who asked for a dark screen.
+		// Once per visit, and never for someone who asked for a dark screen,
+		// nor for a link to a section: the lamp is out of sight.
 		const lightsUp =
 			location.pathname === "/" &&
+			!location.hash &&
 			theme === "light" &&
 			!darkSystem &&
 			!still &&

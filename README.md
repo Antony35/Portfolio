@@ -4,7 +4,7 @@
 
 Le futur site `antonyhuart.fr`, en pages statiques générées avec [Astro](https://astro.build).
 
-La refonte est en cours. Le [document de design](docs/superpowers/specs/2026-12-02-refonte-portfolio-design.md) dit ce qu'on construit, pourquoi, et dans quel ordre. L'ancien site reste en ligne depuis la branche `gh-pages` jusqu'à la mise en ligne du nouveau.
+La refonte est en cours. L'ancien site reste en ligne depuis la branche `gh-pages` jusqu'à la mise en ligne du nouveau.
 
 ## Démarrer
 
@@ -35,7 +35,7 @@ La CI refait les contrôles rapides sur chaque PR. Les tests navigateur, plus lo
 
 Rien à lancer à la main : la CI s'en charge, avec [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/).
 
-Chaque merge sur `main` met le site en ligne, une fois tous les contrôles verts. Une PR avec l'étiquette `preview` reçoit une copie temporaire du site, accessible par « View deployment » et supprimée à la fermeture de la PR. Elle est publique, mais exclue des moteurs de recherche.
+Chaque merge sur `main` met le site en ligne, une fois tous les contrôles verts. Une PR avec l'étiquette `preview` reçoit une copie temporaire du site, accessible par « View deployment » et supprimée à la fermeture de la PR ou au retrait de l'étiquette. Elle est publique, mais exclue des moteurs de recherche.
 
 La configuration est dans `wrangler.jsonc`, les en-têtes HTTP dans `public/_headers`. Le dépôt a besoin de deux secrets : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`.
 

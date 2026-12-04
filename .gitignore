@@ -15,6 +15,10 @@ playwright-report
 !.env.example
 .dev.vars*
 
+# Working documents and Claude agents: they stay on this computer
+docs/
+.claude/
+
 # Logs, editors and system files
 *.log
 *.local

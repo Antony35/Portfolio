@@ -1,6 +1,6 @@
 # Puts a temporary copy of a pull request online when it gets the "preview" label,
-# and deletes it when the pull request closes. Self-contained: copy this file to another project,
-# or delete it, without touching the CI.
+# and deletes it when the pull request closes or loses the label. Self-contained: copy this
+# file to another project, or delete it, without touching the CI.
 #
 # Needs, once: "preview_urls": true and "previews": {} in wrangler.jsonc, one
 # deployment of the main branch, and the two Cloudflare secrets.
@@ -8,13 +8,16 @@ name: Preview
 
 on:
   pull_request:
-    types: [labeled, synchronize, closed]
+    types: [labeled, unlabeled, synchronize, closed]
 
 permissions:
   contents: read
 
+# One at a time, and each waits for its turn: by default, a newer run takes the place
+# of the waiting one, and a push could cancel a deletion.
 concurrency:
   group: preview-${{ github.event.pull_request.number }}
+  queue: max
 
 env:
   PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
@@ -23,7 +26,7 @@ jobs:
   publish:
     name: Publish the preview
     # Pull requests from forks do not receive the Cloudflare secrets.
-    if: github.event.action != 'closed' && contains(github.event.pull_request.labels.*.name, 'preview') && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.action != 'closed' && github.event.action != 'unlabeled' && contains(github.event.pull_request.labels.*.name, 'preview') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     # Gives the pull request its "View deployment" link.
     environment:
@@ -68,7 +71,12 @@ jobs:
 
   delete:
     name: Delete the preview
-    if: github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview') && github.event.pull_request.head.repo.full_name == github.repository
+    # A label that was just removed is no longer in the list of the pull request.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository && (
+        (github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview')) ||
+        (github.event.action == 'unlabeled' && github.event.label.name == 'preview')
+      )
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
