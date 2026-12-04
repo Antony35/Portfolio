@@ -22,6 +22,37 @@ test("lets the keyboard jump over the menu", async ({ page, browserName }) => {
 	await expect(page.locator("main")).toBeFocused();
 });
 
+test("shows the whole focus ring of each link", async ({
+	page,
+	browserName,
+}) => {
+	test.skip(browserName === "webkit", "Safari skips links with Tab by default");
+	const nav = page.getByRole("navigation", { name: "Principale" });
+	await page.getByRole("link", { name: "Antony Huart", exact: true }).focus();
+	for (const name of ["Services", "Projets", "CV", "Contact"]) {
+		await page.keyboard.press("Tab");
+		const link = nav.getByRole("link", { name });
+		await expect(link).toBeFocused();
+		await expect(link).toHaveCSS("outline-style", "solid");
+		// A parent that clips its content would cut the ring, drawn outside the link.
+		const clippedBy = await link.evaluate((element) => {
+			const parents = [];
+			let parent = element.parentElement;
+			for (
+				;
+				parent && parent !== document.body;
+				parent = parent.parentElement
+			) {
+				if (getComputedStyle(parent).overflow !== "visible") {
+					parents.push(parent.tagName);
+				}
+			}
+			return parents;
+		});
+		expect(clippedBy, name).toEqual([]);
+	}
+});
+
 test.describe("on a phone", () => {
 	test.use({ viewport: { width: 360, height: 740 } });
 

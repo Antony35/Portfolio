@@ -54,6 +54,12 @@ test.describe("with a light system", () => {
 		await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 	});
 
+	test("does not play for a link to a section", async ({ page }) => {
+		await page.goto("/#projets");
+		await letItPlay(page);
+		expect(await themes(page)).toEqual(["light"]);
+	});
+
 	test("only plays on the home page", async ({ page }) => {
 		await page.goto("/adresse-inconnue/");
 		await letItPlay(page);

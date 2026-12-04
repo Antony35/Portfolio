@@ -116,6 +116,8 @@ const onService = Astro.url.pathname.startsWith("/services/");
 		width: auto;
 		height: auto;
 		padding: 0;
+		/* Browsers make a popover scroll, which cuts the focus ring of its links. */
+		overflow: visible;
 		border: 0;
 		background: none;
 		color: inherit;
@@ -138,6 +140,7 @@ const onService = Astro.url.pathname.startsWith("/services/");
 			align-items: stretch;
 			gap: 0;
 			padding: 0.5rem;
+			overflow: auto;
 			border: 1.5px solid var(--color-line);
 			border-radius: 16px;
 			background: var(--color-surface);

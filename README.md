@@ -35,7 +35,7 @@ La CI refait les contrôles rapides sur chaque PR. Les tests navigateur, plus lo
 
 Rien à lancer à la main : la CI s'en charge, avec [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/).
 
-Chaque merge sur `main` met le site en ligne, une fois tous les contrôles verts. Une PR avec l'étiquette `preview` reçoit une copie temporaire du site, accessible par « View deployment » et supprimée à la fermeture de la PR. Elle est publique, mais exclue des moteurs de recherche.
+Chaque merge sur `main` met le site en ligne, une fois tous les contrôles verts. Une PR avec l'étiquette `preview` reçoit une copie temporaire du site, accessible par « View deployment » et supprimée à la fermeture de la PR ou au retrait de l'étiquette. Elle est publique, mais exclue des moteurs de recherche.
 
 La configuration est dans `wrangler.jsonc`, les en-têtes HTTP dans `public/_headers`. Le dépôt a besoin de deux secrets : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`.
 
