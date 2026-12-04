@@ -4,7 +4,7 @@
 
 Le futur site `antonyhuart.fr`, en pages statiques générées avec [Astro](https://astro.build).
 
-La refonte est en cours. Le [document de design](docs/superpowers/specs/2026-12-02-refonte-portfolio-design.md) dit ce qu'on construit, pourquoi, et dans quel ordre. L'ancien site reste en ligne depuis la branche `gh-pages` jusqu'à la mise en ligne du nouveau.
+La refonte est en cours. L'ancien site reste en ligne depuis la branche `gh-pages` jusqu'à la mise en ligne du nouveau.
 
 ## Démarrer
 
